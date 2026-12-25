@@ -144,7 +144,7 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
   background: #242832;
   transform: scale(calc(1 + var(--desk, 0) * .22));
 }
-.wallpaper { position: absolute; inset: 0; border-radius: inherit; background: url("assets/night.webp") center / cover; filter: saturate(.29) brightness(.91) }
+.wallpaper { position: absolute; inset: 0; border-radius: inherit; background: url("assets/night.webp") center / cover; filter: saturate(.68) brightness(.91) }
 .status, .system, .spaces { display: flex; align-items: center; gap: .7cqw }
 .status {
   position: relative;
@@ -199,12 +199,12 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
 .sidebar svg { width: 1.09cqw; height: 1.09cqw }
 .selected { background: #0001 }
 .folders { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); align-items: center; padding: .68cqw .7cqw 1.15cqw; text-align: center; font-size: .8cqw; font-weight: 480 }
-.folders svg { width: 3.9cqw; height: 3.55cqw; margin: 0 auto .52cqw; stroke: none; filter: drop-shadow(0 .14cqw .1cqw #0002) }
+.folders svg { width: 3.9cqw; height: 3.55cqw; margin: 0 auto .52cqw; stroke: none; filter: saturate(1.6) drop-shadow(0 .14cqw .1cqw #0002) }
 .shell { padding: 1.1cqw 1.7cqw; font: 450 1.01cqw/1.34 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace }
-.shell strong, .shell b, .fetch svg { color: #b1c8dc; font-weight: 600 }
+.shell strong, .shell b, .fetch svg { color: #99cefb; font-weight: 600 }
 .fetch { display: flex; align-items: center; gap: 2.7cqw; margin: .72cqw 0; padding: 0 .85cqw }
 .fetch svg { width: 8.2cqw; height: 8.3cqw }
-.swatches { margin-top: .5cqw; width: 9.5cqw; height: .96cqw; background: linear-gradient(to right,#535557 12.5%,#c5908a 12.5% 25%,#a7b59c 25% 37.5%,#d8c29e 37.5% 50%,#94aabd 50% 62.5%,#b3a5ba 62.5% 75%,#acd0cc 75% 87.5%,#e4e5e6 87.5%) }
+.swatches { margin-top: .5cqw; width: 9.5cqw; height: .96cqw; filter: saturate(1.5); background: linear-gradient(to right,#535557 12.5%,#c5908a 12.5% 25%,#a7b59c 25% 37.5%,#d8c29e 37.5% 50%,#94aabd 50% 62.5%,#b3a5ba 62.5% 75%,#acd0cc 75% 87.5%,#e4e5e6 87.5%) }
 .mode { display: none; width: fit-content; margin: var(--gap) auto 0; gap: 3px; padding: 5px; border: 1px solid #ffffff45; background: #282929a8; backdrop-filter: blur(18px); border-radius: 50px }
 .motion-ready .mode { display: flex }
 .mode button { font: 600 14px/1.4 Manrope,system-ui,sans-serif; height: 42px; padding: 0 19px; border: 0; border-radius: 32px; gap: 8px; color: white; background: none }
