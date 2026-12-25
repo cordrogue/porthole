@@ -52,11 +52,11 @@ nav { justify-content: space-between; height: clamp(70px, 9.5svh, 108px) }
 .brand { gap: 10px; font-weight: 750; font-size: 25px; letter-spacing: -.06em }
 .links { gap: clamp(20px, 3vw, 48px); font-size: 15px; font-weight: 640 }
 .links a { padding-block: 10px; gap: 6px }
-.links a:hover, footer a:hover { color: #686d6a }
+.links a:hover, footer a:hover { text-decoration: underline }
 .links svg { width: 15px; height: 15px }
 .github { position: relative; padding-left: clamp(20px, 3vw, 48px) }
 .github::before { content: ""; position: absolute; left: 0; height: 18px; border-left: 1px solid var(--line) }
-.vista { background: #131414; isolation: isolate; position: relative; overflow: clip }
+.vista { color: #06182b; background: #08141e; isolation: isolate; position: relative; overflow: clip }
 .vista::before {
   content: "";
   position: absolute;
@@ -64,8 +64,8 @@ nav { justify-content: space-between; height: clamp(70px, 9.5svh, 108px) }
   height: clamp(810px, calc(var(--stage) * .74 + 135px), 1200px);
   z-index: -1;
   background:
-    linear-gradient(to bottom, var(--fog) 2%, #f7f7f5ed 20%, #f7f7f5ac 38%, transparent 68%, #13141400 80%, #131414 100%),
-    url("assets/forest.webp") center 65% / cover;
+    linear-gradient(to bottom, #ffffff1a, transparent 40%, #08141e00 86%, #08141e 100%),
+    #37a3f5 url("assets/forest-color.webp") center 40% / cover;
 }
 .intro { padding: clamp(20px, 3svh, 70px) 20px 0; text-align: center }
 h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
@@ -74,13 +74,13 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
   margin: 16px auto 0;
   font-size: clamp(18px, 1.5vw, 23px);
   line-height: 1.45;
-  color: #4a4c4b;
+  color: #082542;
   text-wrap: balance;
   letter-spacing: -.03em;
 }
 .actions { justify-content: center; gap: 12px; margin-top: 23px }
 .actions a {
-  background: #ffffff9e;
+  background: #fffffff2;
   border: 1px solid #1a1d201c;
   border-radius: 99px;
   box-shadow: 0 2px 5px #10131708;
@@ -92,11 +92,11 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
   font-weight: 660;
   transition: background .2s, box-shadow .2s;
 }
-.actions .primary { color: white; background: var(--ink) }
+.actions .primary { color: white; background: #06182b }
 .actions svg { width: 21px; height: 21px }
 .primary svg { width: 25px; height: 25px }
 .actions a:hover { background: white; box-shadow: 0 4px 14px #1112 }
-.actions .primary:hover { background: #343738 }
+.actions .primary:hover { background: #143c60 }
 
 /* Three real HTML surfaces share a single composition. The landscape scrolls
    away while the panels are pinned so the final desktop sits on graphite. */
@@ -144,7 +144,7 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
   background: #242832;
   transform: scale(calc(1 + var(--desk, 0) * .22));
 }
-.wallpaper { position: absolute; inset: 0; border-radius: inherit; background: url("assets/night.webp") center / cover; filter: saturate(.68) brightness(.91) }
+.wallpaper { position: absolute; inset: 0; border-radius: inherit; background: url("assets/night.webp") center / cover }
 .status, .system, .spaces { display: flex; align-items: center; gap: .7cqw }
 .status {
   position: relative;
@@ -165,7 +165,7 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
   text-align: center;
   font: 550 5.8cqw/1 Manrope, system-ui, sans-serif;
   letter-spacing: -.065em;
-  color: #fffc;
+  color: white; text-shadow: 0 1px 10px #13284e66;
   opacity: calc(1 - var(--desk, 0));
 }
 .desktop-clock span { margin: 0 .035em }
@@ -199,12 +199,12 @@ h1 { font-size: clamp(56px, min(7.35vw, 11svh), 116px) }
 .sidebar svg { width: 1.09cqw; height: 1.09cqw }
 .selected { background: #0001 }
 .folders { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); align-items: center; padding: .68cqw .7cqw 1.15cqw; text-align: center; font-size: .8cqw; font-weight: 480 }
-.folders svg { width: 3.9cqw; height: 3.55cqw; margin: 0 auto .52cqw; stroke: none; filter: saturate(1.6) drop-shadow(0 .14cqw .1cqw #0002) }
+.folders svg { width: 3.9cqw; height: 3.55cqw; margin: 0 auto .52cqw; stroke: none; filter: drop-shadow(0 .14cqw .1cqw #0002) }
 .shell { padding: 1.1cqw 1.7cqw; font: 450 1.01cqw/1.34 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace }
-.shell strong, .shell b, .fetch svg { color: #99cefb; font-weight: 600 }
+.shell strong, .shell b, .fetch svg { color: #4dc5ff; font-weight: 600 }
 .fetch { display: flex; align-items: center; gap: 2.7cqw; margin: .72cqw 0; padding: 0 .85cqw }
 .fetch svg { width: 8.2cqw; height: 8.3cqw }
-.swatches { margin-top: .5cqw; width: 9.5cqw; height: .96cqw; filter: saturate(1.5); background: linear-gradient(to right,#535557 12.5%,#c5908a 12.5% 25%,#a7b59c 25% 37.5%,#d8c29e 37.5% 50%,#94aabd 50% 62.5%,#b3a5ba 62.5% 75%,#acd0cc 75% 87.5%,#e4e5e6 87.5%) }
+.swatches { margin-top: .5cqw; width: 9.5cqw; height: .96cqw; background: linear-gradient(to right,#535557 12.5%,#f3534e 12.5% 25%,#65cf58 25% 37.5%,#ffbb22 37.5% 50%,#289cff 50% 62.5%,#bd68e7 62.5% 75%,#2fdcd4 75% 87.5%,#e4e5e6 87.5%) }
 .mode { display: none; width: fit-content; margin: var(--gap) auto 0; gap: 3px; padding: 5px; border: 1px solid #ffffff45; background: #282929a8; backdrop-filter: blur(18px); border-radius: 50px }
 .motion-ready .mode { display: flex }
 .mode button { font: 600 14px/1.4 Manrope,system-ui,sans-serif; height: 42px; padding: 0 19px; border: 0; border-radius: 32px; gap: 8px; color: white; background: none }
@@ -232,14 +232,14 @@ h2 { font-size: clamp(43px, 4.4vw, 72px) }
   line-height: 40px;
   font-weight: 670;
   text-align: center;
-  color: var(--ink);
-  background: var(--fog);
-  border: 1px solid var(--line);
+  color: white;
+  background: #075abe;
+  border: 1px solid transparent;
   border-radius: 50%;
 }
 li p, details p, dd + dd { margin-top: 10px; color: var(--ash); max-width: 55ch }
-.chapter a { color: var(--ink); font-weight: 620 }
-.plans { background: #eff0ed }
+.chapter a { color: #075abe; font-weight: 620 }
+.plans { background: #081d36; color: white; --ash: #d1deef; --line: #35516d }
 dl > div { padding-block: 26px; display: grid; grid-template-columns: auto auto; align-items: baseline }
 dl > div:first-child { padding-top: 0 }
 dl > div + div, details + details { border-top: 1px solid var(--line) }

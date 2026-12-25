@@ -4,7 +4,7 @@ Photography
 The two photographs are used under the Unsplash License.
 https://unsplash.com/license
 
-forest.webp by Dmytro Yarish
+forest-color.webp is an AI colorization of a photograph by Dmytro Yarish.
 https://unsplash.com/photos/0aGprOPGDgU
 
 night.webp by Benjamin Voros
