@@ -1,6 +1,16 @@
 # Porthole
 
-Shows a Linux computer's desktop on Apple Vision Pro and iPhone. On Vision Pro any Linux window can have a window of its own. On an iPhone Duo the desktop fits whichever screen is open. Built for Omarchy (Hyprland) over Tailscale. It also connects to a plain Sunshine host, without the extras.
+Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your editor and resize the real window by resizing its spatial counterpart. The same project builds for iPhone.
+
+[Project site](https://cordrogue.github.io/porthole/) · [Privacy](https://cordrogue.github.io/porthole/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/porthole/issues)
+
+**Pre-release.** The planned App Store edition includes a free sample workspace and repeatable one-hour connections to a real computer. Unlimited sessions cost US $25 per year (auto-renewing) or US $49 once. Apple handles purchases and restoration. Source, the Linux companion and build instructions are available here without charge.
+
+## Compatibility
+
+- Apple Vision Pro requires visionOS 26 or later. The iPhone target requires iOS 27.1 or later.
+- Omarchy with Hyprland is the primary host for spatial windows. The companion needs Sunshine, wtype and a user systemd session.
+- Standard Sunshine can pair without the companion and offers a single desktop. Other Linux environments, Windows and macOS are validation targets. Separate windows and microphone forwarding require the companion.
 
 ## How it fits together
 
@@ -31,15 +41,17 @@ Vision Pro or iPhone                                Linux computer
 
 Settings stay on each device, because the right size and speed differ.
 
-## Set up a Linux computer
+## Linux setup
 
-It needs Hyprland, Sunshine and `wtype`. On Omarchy, `omarchy install service sunshine` adds Sunshine, and `wtype` is already there.
+Install [Sunshine](https://github.com/SunshineStream/Sunshine/releases/latest) and `wtype` on your Hyprland host. On Omarchy, `omarchy install service sunshine` adds Sunshine, and `wtype` is already there.
 
-1. On the Mac, run `make porthole-helper`. Copy the program it names to the Linux computer. With Go installed there, `go run . setup` in `Linux/` does steps 1 and 2 together.
+1. On the Mac, run `make porthole-helper`. Copy the program it names to the Linux computer. Use `make helper ARCH=arm64` for ARM64. Alternatively, with Go 1.25 or later on the Linux computer, run `cd Linux && go run . setup` there and skip step 2.
 2. On the Linux computer, run `./porthole setup`. It installs itself and starts in the background at login.
 3. In the app, choose **Add Computer** and enter its Tailscale name. Run the `porthole pair` command it shows on the Linux computer.
 
-`porthole status` checks everything. If the computer's own screens ever stay off, run `porthole restore`. Tailscale needs no firewall changes; `porthole setup --lan` opens the ports to other devices on the local network.
+`porthole status` checks everything. If the computer's own screens ever stay off, run `porthole restore`. Prefer a trusted private network. `porthole setup --lan` opens the ports to other devices on the local network.
+
+For desktop-only pairing with ordinary Sunshine, enter the PIN in Sunshine’s web interface. Ensure it has a Desktop entry and no active session you need to keep. To try the interface offline, select **Sample workspace**, then **Windows → Pop Out**.
 
 ## Use
 
@@ -72,13 +84,22 @@ It needs Hyprland, Sunshine and `wtype`. On Omarchy, `omarchy install service su
 
 A connected keyboard, trackpad or mouse works on both.
 
-## Security
+## Privacy and support
 
-Pairing exchanges certificates, proven by the PIN. After that the app accepts only that computer, and the helper accepts only devices paired with it. Input is always encrypted. Video and sound are encrypted too, except over Tailscale, which has already done it. Logs never hold typed text, dictated words, keys or window titles.
+Pair only with trusted computers. Porthole checks paired certificates and requests media encryption on all routes. Keep hosts on a trusted network or VPN. Review the [privacy policy](docs/privacy.html) before sharing diagnostics. For public issues use synthetic examples without names, addresses, pairing codes, logs or personal screenshots.
 
 ## Build and test
 
-From the repo root: `make test`, `make build`, `make porthole-ui-test`, and `make testflight-porthole` after raising `CURRENT_PROJECT_VERSION` in `project.yml`.
+Use Xcode 27.3 with visionOS and iOS SDKs, XcodeGen, Swift 6.2 or later and Go 1.25 or later. From the checkout root run:
+
+```sh
+make test       # Swift, Go and shared protocol checks
+make build      # regenerate and build both targets unsigned
+make helper     # cross-compile the Linux companion
+make ui-test    # Apple Vision Pro and iPhone Duo simulators
+```
+
+Run `make generate` after project.yml changes. Open Porthole.xcodeproj and choose the Porthole scheme for a simulator. Use your own signing settings and unique bundle identifiers for local device builds. Keep local signing edits out of commits. The release upload script is for maintainers only and reads signing configuration outside this repository. Set BUILD to override the build directory.
 
 `Linux/testdata` holds example messages that both the Swift and Go tests check, because the app and the helper must agree on them.
 
@@ -92,16 +113,12 @@ swift run porthole-probe stream workstation 10 3840x2160 60 1440
 
 Add `--sound` to see how loud, and at what pitch, the computer's sound arrives.
 
-Debug builds have a made-up computer for working on the screens without a real one. Launch the app with the arguments `-sample YES`.
+Debug builds can isolate the sample workspace for UI tests. Launch the app with the arguments `-sample YES`.
 
 To run the whole app against one, set `TEST_RUNNER_PORTHOLE_HOST` to its address for `make porthole-ui-test`, and enter the PIN the test prints. To test reconnecting as well, set `TEST_RUNNER_PORTHOLE_DROP=1` and restart the helper while it streams.
 
-## License
+## License and release source
 
-GPL-3.0, because the Moonlight core is. Its App Store exception allows TestFlight and App Store distribution as long as this source is also available under the GPL. Publish the source before sharing the app with anyone else.
+Copyright 2026 Porthole contributors. You may modify and redistribute Porthole under [GNU GPL version 3 with the App Store Distribution Exception](LICENSE). No warranty is provided to the extent permitted by law. The exception permits app store distribution with a separate unrestricted GPL source channel. See [notices and dependency revisions](NOTICE.txt). Sunshine and Tailscale are separate installations.
 
-## Not built yet
-
-- **Foveated video.** visionOS doesn't tell ordinary windows where you look. An immersive version could, with an entitlement Apple grants on request (`com.apple.developer.foveated-streaming-provider`, visionOS 27).
-- **3D rendered on Linux.** Apple's foveated streaming framework, which works with NVIDIA CloudXR, is the likely route.
-- **AV1.** Only M5 headsets decode it, and it has no 4:4:4 mode on NVIDIA cards.
+Find the build number in Settings → Source, licenses and privacy. Download the corresponding [source tag](https://github.com/cordrogue/porthole/tags) or check out `build-N` with Git. Historical snapshots [build 2](https://github.com/cordrogue/porthole/tree/build-2) and [build 3](https://github.com/cordrogue/porthole/tree/build-3) omit local signing settings and private metadata. The license and source remain available independently of any purchase.

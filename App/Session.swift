@@ -96,6 +96,9 @@ final class Session {
     private(set) var computers: [Computer] = []
     var preferences: Preferences { didSet { store(preferences, "preferences") } }
 
+    let access = Access()
+    private var limit = SessionLimit()
+    private var warned = false
     let journal = Journal()
     let picture = Picture()
     let voice = Voice()
@@ -191,6 +194,13 @@ final class Session {
     // MARK: Connecting
 
     func connect(_ computer: Computer) {
+        limit = SessionLimit()
+        warned = false
+        resumes = nil
+        resumeSession(computer)
+    }
+
+    private func resumeSession(_ computer: Computer) {
         (retries, isRefitting) = (0, false)
         begin(computer)
     }
@@ -225,7 +235,10 @@ final class Session {
         screen = preferences.size.screen ?? fitting ?? ScreenSize(1920, 1080, 1)
         settings = preferences.stream(screen, helper: host.helperPort != nil)
 
-        if isSample { return try await openSample(mine) }
+        if isSample {
+            settings.height = screen.height + screen.room
+            return try await openSample(mine)
+        }
 
         if host.helperPort != nil {
             if !isRefitting { phase = .connecting("Preparing the screen") }
@@ -294,6 +307,12 @@ final class Session {
             let app = Bundle.main.infoDictionary
             journal.note("streaming, Porthole \(app?["CFBundleShortVersionString"] ?? "") (\(app?["CFBundleVersion"] ?? ""))")
             phase = .live
+            limit.started()
+            if isSample {
+                show("Sample workspace · Choose Windows to pop out the terminal.")
+            } else if !access.unlimited && retries == 0 && !isRefitting {
+                show("Free session · One hour")
+            }
             (retries, isRefitting) = (0, false)
             measure(mine)
             fitAgain()
@@ -353,6 +372,7 @@ final class Session {
         journal.note("disconnect")
         Task {
             await end(nil)
+            guard computer.host != Self.sample.host else { return }
             // Closes the session there too, so the next one can choose a new size.
             let client = HostClient(host: computer.host, identity: computer.identity)
             if let info = try? await client.info() { try? await client.quit(info) }
@@ -375,7 +395,7 @@ final class Session {
         // Looking at the phone much later shouldn't take the desktop away from the headset.
         guard since.timeIntervalSinceNow > -120 else { return }
         #endif
-        connect(computer)
+        resumeSession(computer)
     }
 
     // MARK: Fitting this device
@@ -404,6 +424,16 @@ final class Session {
         Task {
             var bytes: UInt32 = 0, lost: UInt32 = 0, tick = 0
             while mine == attempt, let stream {
+                if let remaining = limit.remaining(unlimited: access.unlimited, sample: isSample) {
+                    if remaining == .zero {
+                        await end("Your free hour ended. Start another session or choose Unlimited.")
+                        return
+                    }
+                    if remaining <= .seconds(300), !warned {
+                        warned = true
+                        show("Less than five minutes left in this free session. Save your work.")
+                    }
+                }
                 let network = stream.network(), sample = picture.sample()
                 func average(_ value: (PortholeKit.Frame) -> Double) -> Double { sample.isEmpty ? 0 : sample.map(value).reduce(0, +) / Double(sample.count) }
                 statistics = Statistics(fps: sample.count, megabits: Double(network.bytes &- bytes) * 8 / 1_000_000, roundTrip: network.roundTrip,
@@ -427,7 +457,7 @@ final class Session {
     // MARK: Windows
 
     var hasHelper: Bool { link != nil || isSample }
-    var canPopOut: Bool { hasHelper && preferences.separateWindows }
+    var canPopOut: Bool { isSample || (hasHelper && preferences.separateWindows) }
     /// Video pixels for each point of a popped-out window, which keeps text the size Linux meant it to be.
     var density: Double { max(screen.scale, 1) }
 
@@ -543,7 +573,7 @@ final class Session {
 
 // MARK: Sample
 
-/// A drawn desktop with one window, for testing the screens without a computer. Release builds can't open it.
+/// A local workspace available before pairing. Debug builds can also isolate it for UI tests.
 extension Session {
     #if DEBUG
     static let usesSample = UserDefaults.standard.bool(forKey: "sample")
@@ -551,7 +581,7 @@ extension Session {
     static let usesSample = false
     #endif
     static let sample = Computer(host: Host(address: "sample.invalid", port: Host.portholePort, name: "Sample"), identity: try! Identity())
-    private var isSample: Bool { Self.usesSample && host == Self.sample.host }
+    var isSample: Bool { host == Self.sample.host }
 
     private func openSample(_ mine: Int) async throws {
         let whole = Region(x: 0, y: 0, width: Double(screen.width), height: Double(screen.height))
@@ -559,14 +589,14 @@ extension Session {
         moveSample(out: false)
         try await Task.sleep(for: .milliseconds(300)) // About as long as a real one takes to appear.
         guard mine == attempt else { return }
-        picture.show(.sample(width: settings.width, height: settings.height, desktop: screen.height))
         journal.note("sample \(screen.width)x\(screen.height)")
         heard(.started, mine)
     }
 
     private func moveSample(out: Bool, width: Double = 800, height: Double = 400) {
         let room = Double(settings.height - screen.height)
-        let place = out ? Region(x: 0, y: Double(screen.height), width: min(width, Double(screen.width)), height: min(height, room)) : Region(x: 200, y: 200, width: width, height: height)
+        let place = out ? Region(x: 0, y: Double(screen.height), width: min(width, Double(screen.width)), height: min(height, room)) : Region(x: Double(screen.width) * 0.08, y: Double(screen.height) * 0.22, width: Double(screen.width) * 0.56, height: Double(screen.height) * 0.54)
+        picture.show(.sample(width: settings.width, height: settings.height, desktop: screen.height, popped: out, region: place))
         scene?.windows = [RemoteWindow(id: "0x1", title: "Sample window", app: "sample", region: place, out: out, focused: true)]
     }
 }

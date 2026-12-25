@@ -61,7 +61,7 @@ func sunshineConfig(host string) string {
 		{"upnp", "disabled"},
 		{"system_tray", "disabled"},
 		{"controller", "disabled"},
-		// Encrypt when the app asks. It does, except over Tailscale, which has already encrypted everything.
+		// Allow media encryption to be negotiated with the client.
 		{"lan_encryption_mode", "1"},
 		{"wan_encryption_mode", "1"},
 		{"nvenc_preset", "1"},

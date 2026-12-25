@@ -62,8 +62,8 @@ public enum Route: Sendable, Equatable {
         }
     }
 
-    /// Tailscale has already encrypted everything, so doing it again only costs time.
-    var encryption: UInt32 { self == .tailscale ? 0 : 0xFFFF_FFFF }
+    // A shared address range can't establish that a VPN protects the connection.
+    var encryption: UInt32 { 0xFFFF_FFFF }
     var isRemote: Bool { self != .local }
 
     /// Turns a name such as "workstation" into an address.

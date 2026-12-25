@@ -5,7 +5,7 @@ import SwiftUI
 struct Computers: View {
     @Environment(Session.self) private var session
     @State private var sheet: Sheet?
-    private enum Sheet: String, Identifiable { case add, settings, diagnostics; var id: Self { self } }
+    private enum Sheet: String, Identifiable { case add, settings, diagnostics, plans; var id: Self { self } }
 
     var body: some View {
         NavigationStack {
@@ -20,7 +20,7 @@ struct Computers: View {
                     ContentUnavailableView {
                         Label("No Computers", systemImage: "display")
                     } description: {
-                        Text("Add a Linux computer that's running Porthole or Sunshine.")
+                        Text("Add a computer running Sunshine. For separate windows, use the Porthole helper on Hyprland.")
                     } actions: {
                         Button("Add Computer") { sheet = .add }
                     }
@@ -43,6 +43,19 @@ struct Computers: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
+                if session.phase == .idle {
+                    VStack(spacing: 10) {
+                        HStack {
+                            Button("Sample workspace") { session.connect(Session.sample) }
+                            Button("Unlimited") { sheet = .plans }
+                        }
+                        Text(session.access.unlimited ? "Unlimited sessions" : "Free sessions last one hour. The sample has no time limit.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .padding(.bottom)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
                 if let notice = session.notice { Text(notice).multilineTextAlignment(.center).padding() }
             }
         }
@@ -55,6 +68,7 @@ struct Computers: View {
             switch sheet {
             case .add: AddComputer()
             case .settings: Settings()
+            case .plans: Plans()
             case .diagnostics: Diagnostics()
             }
         }
@@ -133,6 +147,9 @@ private struct Settings: View {
         @Bindable var session = session
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink("Source, licenses and privacy") { AboutPorthole() }
+                }
                 Section("Screen") {
                     Picker("Size", selection: $session.preferences.size) {
                         ForEach(Preferences.Size.choices) { size in Text(size.screen.map { "\(size.name), \($0.width) × \($0.height)" } ?? size.name).tag(size) }

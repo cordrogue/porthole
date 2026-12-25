@@ -11,8 +11,8 @@ settings:
   base:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.2"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "4"
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_CFBundleDisplayName: Porthole
     INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
@@ -22,7 +22,12 @@ targets:
     type: application
     platform: auto
     supportedDestinations: [visionOS, iOS]
-    sources: [App]
+    sources:
+      - path: App
+      - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE.txt
+        buildPhase: resources
     dependencies:
       - package: PortholeKit
         product: PortholeKit

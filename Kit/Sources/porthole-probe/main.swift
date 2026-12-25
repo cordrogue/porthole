@@ -2,7 +2,7 @@
 //
 //   porthole-probe info <address>
 //   porthole-probe pair <address>
-//   porthole-probe stream <address> [seconds] [WxH] [fps] [room] [--window=<app>] [--microphone] [--take-over] [--still] [--scale=2] [--sound]
+//   porthole-probe stream <address> [seconds] [WxH] [fps] [room] [--window=<app>] [--microphone] [--take-over] [--still] [--scale=2] [--sound] [--save-frame] [--standard-color]
 //
 // --window pops out that app's window, resizes it, then puts it back. --microphone sends a 440 Hz tone.
 // --sound reports the loudness and pitch of what the computer plays.
@@ -69,11 +69,16 @@ func stream(_ address: String, saved: Saved, _ options: [String]) async throws {
     guard let host = saved.hosts[address] else { fail("Pair first: porthole-probe pair \(address)") }
     let seconds = plain.first.flatMap(Int.init) ?? 10
     let size = (plain.count > 1 ? plain[1] : "2560x1440").split(separator: "x").compactMap { Int($0) }
+    guard size.count == 2, size.allSatisfy({ (1...8192).contains($0) }), (1...3600).contains(seconds) else {
+        fail("Use 1–3600 seconds and a size such as 1920x1080.")
+    }
     let fps = plain.count > 2 ? Int(plain[2]) ?? 60 : 60
     let room = plain.count > 3 ? Int(plain[3]) ?? 0 : 0
     let scale = options.first { $0.hasPrefix("--scale=") }.flatMap { Double($0.dropFirst(8)) } ?? 1
     var settings = StreamSettings()
     (settings.width, settings.height, settings.fps) = (size[0], size[1] + room, fps)
+    settings.sharpText = !options.contains("--standard-color")
+    // Keep the same bandwidth ceiling in both arms of a text quality comparison.
     settings.megabits = StreamSettings.suggestedMegabits(width: settings.width, height: settings.height, fps: fps, sharpText: true)
 
     let client = HostClient(host: host, identity: saved.identity)
@@ -152,7 +157,7 @@ func stream(_ address: String, saved: Saved, _ options: [String]) async throws {
         if !options.contains("--still") { stream.point(x: Double(200 + second * 40 % 800), y: 300, width: settings.width, height: settings.height) }
     }
     print(stream.decoder.summary)
-    if let picture = measured.picture {
+    if options.contains("--save-frame"), let picture = measured.picture {
         let image = CIImage(cvPixelBuffer: picture)
         let file = FileManager.default.temporaryDirectory.appending(path: "porthole-probe.png")
         try CIContext().writePNGRepresentation(of: image, to: file, format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)!)

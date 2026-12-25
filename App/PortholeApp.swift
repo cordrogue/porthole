@@ -16,6 +16,10 @@ struct PortholeApp: App {
                 #endif
             }
             .environment(session)
+            .task { await session.access.observe() }
+            .task(id: scenePhase) {
+                if scenePhase == .active { await session.access.refresh() }
+            }
         }
         #if os(visionOS)
         // Plain, because the standard glass rounds off the corners of the desktop.

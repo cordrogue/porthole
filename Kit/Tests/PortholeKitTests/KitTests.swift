@@ -82,6 +82,9 @@ import Testing
     #expect(Route(address: "100.101.102.103") == .tailscale && Route(address: "fd7a:115c:a1e0::1") == .tailscale)
     #expect(Route(address: "100.128.0.1") == .internet && Route(address: "8.8.8.8") == .internet)
     #expect(Route(address: "192.168.1.5") == .local && Route(address: "172.20.0.1") == .local && Route(address: "fe80::1%en0") == .local)
+    for route in [Route.local, .internet, .tailscale] {
+        #expect(route.encryption == UInt32.max)
+    }
     // Packets must fit Tailscale's 1280 with IP, UDP and RTP headers added, and divide by 16.
     #expect(Route.tailscale.packetSize + 28 + 16 <= 1280 && Route.tailscale.packetSize % 16 == 0)
 }
@@ -200,4 +203,17 @@ import Testing
     // Whichever way the end arrived, asking again must still mean "finished".
     #expect(try await connection.receiveSome() == nil)
     connection.cancel()
+}
+
+@Test func freeHourSurvivesReconnects() {
+    let start = ContinuousClock.now
+    var limit = SessionLimit()
+    #expect(limit.remaining(at: start, unlimited: false, sample: false) == nil)
+    limit.started(at: start)
+    limit.started(at: start + .seconds(3500))
+    #expect(limit.remaining(at: start + .seconds(3599), unlimited: false, sample: false) == .seconds(1))
+    let later = start + .seconds(3601)
+    #expect(limit.remaining(at: later, unlimited: false, sample: false) == .zero)
+    #expect(limit.remaining(at: later, unlimited: true, sample: false) == nil)
+    #expect(limit.remaining(at: later, unlimited: false, sample: true) == nil)
 }

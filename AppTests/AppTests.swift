@@ -27,6 +27,18 @@ final class AppTests: XCTestCase {
         app.buttons["Done"].firstMatch.tap()
     }
 
+    func testPublicDemoAndPlans() {
+        launch()
+        let sample = app.buttons["Sample workspace"].firstMatch
+        XCTAssert(sample.waitForExistence(timeout: 15))
+        sample.tap()
+        XCTAssert(app.buttons["Disconnect"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["Disconnect"].firstMatch.tap()
+        XCTAssert(app.buttons["Unlimited"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["Unlimited"].firstMatch.tap()
+        XCTAssert(app.buttons["Restore purchases"].firstMatch.waitForExistence(timeout: 10))
+    }
+
     func testUnreachableComputerSaysSo() {
         launch()
         XCTAssert(app.staticTexts["No Computers"].waitForExistence(timeout: 15))
