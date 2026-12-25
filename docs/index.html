@@ -67,7 +67,7 @@ section>p{margin-top:18px}
 #plans p{color:#c5d9da}#plans .number{color:var(--warm)}
 #plans h3{font:46px Georgia;letter-spacing:-.04em}
 #plans h3 span{font:16px system-ui;letter-spacing:0}
-details{border-bottom:1px solid var(--line);padding:17px 0}
+details:target{background:#f4e6d8;padding-inline:16px;border-radius:12px}details{border-bottom:1px solid var(--line);padding:17px 0}
 details p{max-width:770px;color:var(--muted);margin:12px 0}
 summary{cursor:pointer;font-weight:600;font-size:18px}
 footer{padding:28px 0 45px;font-size:14px;flex-wrap:wrap}
@@ -88,7 +88,7 @@ header{padding-top:32px}.grid{grid-template-columns:1fr;gap:28px}.actions{gap:8p
 <h1>Linux, <em>in your space.</em></h1>
 <p>Keep your editor in front of you and your terminal off to the side. Give each Linux window its own place in the room.</p>
 <div class="actions">
-<a href="https://apps.apple.com/app/id6852110178"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 11Q2 5 12 5T22 11Q22 22 15 17Q12 14 9 17Q2 22 2 11Z"/></svg>App Store ↗</a>
+<a href="#release"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 11Q2 5 12 5T22 11Q22 22 15 17Q12 14 9 17Q2 22 2 11Z"/></svg>App Store ↓</a>
 <a href="https://github.com/SunshineStream/Sunshine/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Get Sunshine</a>
 </div><small>App Store release pending · Free demo</small></header>
 <figure>
@@ -129,6 +129,7 @@ header{padding-top:32px}.grid{grid-template-columns:1fr;gap:28px}.actions{gap:8p
 <div class="grid"><article><div class="number">Demo</div><h3>Free</h3><p>Sample workspace and one-hour sessions.</p></article><article><div class="number">Annual</div><h3>$25 <span>/ year</span></h3><p>Unlimited session length. Renews yearly until canceled.</p></article><article><div class="number">Lifetime</div><h3>$49 <span>once</span></h3><p>Unlimited session length with a single purchase.</p></article></div>
 <p>Planned US pricing in USD. Purchases will be handled by the App Store.</p></section>
 <section id="support"><h2>Before you connect</h2>
+<details id="release" open><summary>When can I download Porthole?</summary><p>The Vision Pro app is in testing. The <a href="https://apps.apple.com/app/id6852110178">Apple App Store listing</a> will open after release. Until then, you can <a href="#setup">prepare your computer</a> or <a href="https://github.com/cordrogue/porthole#build-and-test">build from source</a>.</p></details>
 <details open><summary>Which desktops work?</summary><p>Omarchy Linux with Hyprland is the primary setup. Standard Sunshine has a desktop-only connection path. Broader Linux, Windows and Mac compatibility are on the <a href="https://github.com/cordrogue/porthole/blob/main/ROADMAP.md">roadmap</a>. Confirm your setup with the demo before purchasing.</p></details>
 <details><summary>Where do my apps run?</summary><p>Everything runs on your computer. Porthole sends your input back to it and displays the resulting video on Apple Vision Pro. Keep your computer awake and connected.</p></details>
 <details><summary>How do I get help?</summary><p>Read the <a href="https://github.com/cordrogue/porthole#linux-setup">setup guide</a> or <a href="https://github.com/cordrogue/porthole/issues">open an issue</a>. Remove personal information first. Never post PINs, addresses, logs or screenshots of private work.</p></details>
@@ -136,6 +137,9 @@ header{padding-top:32px}.grid{grid-template-columns:1fr;gap:28px}.actions{gap:8p
 </main>
 <footer><span>© 2026 Porthole contributors</span><a href="privacy.html">Privacy</a><a href="https://github.com/cordrogue/porthole">Source code</a><a href="https://github.com/cordrogue/porthole/blob/main/LICENSE">GPLv3</a></footer>
 <script>
+document.querySelector('a[href="#release"]').addEventListener('click',()=>{
+  document.getElementById('release').open=true;
+});
 const layouts=document.querySelectorAll('.mode button');
 layouts.forEach((button,i)=>button.onclick=()=>{
   document.querySelector('.stage').classList.toggle('flat',i===0);
