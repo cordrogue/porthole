@@ -7,6 +7,8 @@ struct VideoView: UIViewRepresentable {
     let region: Region
     let name: String
     var showsKeyboard = false
+    /// Makes the picture as wide as the view, showing the part being used if it is then too tall.
+    var fillsWidth = false
     @Environment(Session.self) private var session
 
     func makeUIView(context: Context) -> VideoSurface { VideoSurface(session: session) }
@@ -14,6 +16,7 @@ struct VideoView: UIViewRepresentable {
         view.region = region
         view.accessibilityLabel = name
         view.showsKeyboard = showsKeyboard
+        view.fillsWidth = fillsWidth
     }
     static func dismantleUIView(_ view: VideoSurface, coordinator: ()) { view.finish() }
 }
@@ -32,7 +35,15 @@ final class VideoSurface: UIView, UIGestureRecognizerDelegate, UIPointerInteract
     private var hold: Task<Void, Never>?
     private let ring = CAShapeLayer()
 
-    var region: Region { didSet { if region != oldValue { arrange() } } }
+    private var viewport = Viewport()
+
+    var region: Region { didSet { if region != oldValue { viewport.reset(); arrange() } } }
+    var fillsWidth = false {
+        didSet {
+            guard fillsWidth != oldValue else { return }
+            if fillsWidth { show(session.pointer) } else { setNeedsLayout() }
+        }
+    }
     var showsKeyboard = false {
         didSet {
             guard showsKeyboard != oldValue else { return }
@@ -67,6 +78,11 @@ final class VideoSurface: UIView, UIGestureRecognizerDelegate, UIPointerInteract
         addGestureRecognizer(wheel)
         // The computer draws its own pointer.
         addInteraction(UIPointerInteraction(delegate: self))
+        #if os(iOS)
+        // Two fingers zoom and move the picture. One finger works the computer.
+        addGestureRecognizer(UIPinchGestureRecognizer(target: self, action: #selector(spread)))
+        session.onNudge = { [weak self] in self?.show($0) }
+        #endif
         session.picture.add(renderer)
     }
 
@@ -82,7 +98,35 @@ final class VideoSurface: UIView, UIGestureRecognizerDelegate, UIPointerInteract
 
     // MARK: Layout
 
-    private var placement: Placement { Placement(region: region, viewWidth: bounds.width, viewHeight: bounds.height) }
+    private var least: Double { fillsWidth ? Viewport.filling(region, viewWidth: bounds.width, viewHeight: bounds.height) : 1 }
+    private var placement: Placement {
+        Placement(region: viewport.visible(region, viewWidth: bounds.width, viewHeight: bounds.height, least: least), viewWidth: bounds.width, viewHeight: bounds.height)
+    }
+
+    /// Moves a zoomed-in picture so that this place can be seen.
+    private func show(_ place: PortholeKit.Point) {
+        viewport.reveal(place, in: region, viewWidth: bounds.width, viewHeight: bounds.height, least: least)
+        arrange()
+    }
+
+    #if os(iOS)
+    private var between = PortholeKit.Point(0, 0)
+    @objc private func spread(_ gesture: UIPinchGestureRecognizer) {
+        let middle = gesture.location(in: self), now = PortholeKit.Point(middle.x, middle.y)
+        // Lifting one finger moves the middle to the other one, which isn't a movement.
+        if gesture.state == .changed, gesture.numberOfTouches == 2 {
+            viewport.pinch(by: gesture.scale, from: between, to: now, in: region, viewWidth: bounds.width, viewHeight: bounds.height, least: least)
+            arrange()
+        }
+        gesture.scale = 1
+        between = now
+    }
+    private let tick = UIImpactFeedbackGenerator(style: .medium)
+    /// Screen pixels for each point.
+    private var sharpness: Double { traitCollection.displayScale }
+    #else
+    private let sharpness = 2.0
+    #endif
 
     override func layoutSubviews() {
         super.layoutSubviews()
@@ -90,18 +134,18 @@ final class VideoSurface: UIView, UIGestureRecognizerDelegate, UIPointerInteract
     }
 
     private func arrange() {
-        let place = placement.picture
+        let placement = placement, place = placement.picture, shown = placement.region
         guard place.width > 0, place.height > 0 else { return }
         video.frame = CGRect(x: place.x, y: place.y, width: place.width, height: place.height)
         // One drawn pixel for each video pixel, or fewer if the window is too small to show them all.
         // Making more here would only blur the picture twice, since the system scales it into the room anyway.
-        let scale = min(placement.scale * 2, 1)
-        let size = CGSize(width: max((region.width * scale).rounded(), 1), height: max((region.height * scale).rounded(), 1))
+        let scale = min(placement.scale * sharpness, 1)
+        let size = CGSize(width: max((shown.width * scale).rounded(), 1), height: max((shown.height * scale).rounded(), 1))
         if video.metal.drawableSize != size {
             video.metal.drawableSize = size
             renderer.redraw()
         }
-        renderer.crop(to: region)
+        renderer.crop(to: shown)
     }
 
     // MARK: Hands
@@ -193,6 +237,9 @@ final class VideoSurface: UIView, UIGestureRecognizerDelegate, UIPointerInteract
         ring.position = point
         CATransaction.commit()
         ring.opacity = 0.9
+        #if os(iOS)
+        tick.impactOccurred()
+        #endif
     }
     private func hideRing() { ring.opacity = 0 }
 
@@ -248,7 +295,7 @@ private final class VideoLayerView: UIView {
     required init?(coder: NSCoder) { fatalError() }
 }
 
-/// An invisible text field. While it has focus, the headset shows its keyboard.
+/// An invisible text field. While it has focus, the system shows its keyboard.
 private final class KeyboardField: UIView, UIKeyInput {
     private let session: Session
     init(session: Session) { self.session = session; super.init(frame: .zero) }

@@ -24,8 +24,21 @@ type Server struct {
 	microphone Microphone
 
 	mu     sync.Mutex
-	active net.Conn
+	active *link
 	leave  *time.Timer
+}
+
+// link is one device's connection.
+type link struct {
+	net.Conn
+	writing sync.Mutex
+}
+
+func (l *link) send(event Event, within time.Duration) error {
+	l.writing.Lock()
+	defer l.writing.Unlock()
+	l.SetWriteDeadline(time.Now().Add(within))
+	return writeEvent(l, event)
 }
 
 // environment lets programs started here find the desktop. It's empty while there isn't one.
@@ -97,31 +110,40 @@ func (s *Server) greet(ctx context.Context, conn *tls.Conn) {
 		return
 	}
 	conn.SetDeadline(time.Time{})
-	s.take(conn)
-	log.Printf("headset connected from %s", conn.RemoteAddr())
-	s.serve(ctx, conn)
-	s.release(conn)
-	log.Print("headset disconnected")
+	device := &link{Conn: conn}
+	s.take(device)
+	log.Printf("device connected from %s", conn.RemoteAddr())
+	s.serve(ctx, device)
+	s.release(device)
+	log.Printf("device disconnected from %s", conn.RemoteAddr())
 }
 
-// take makes conn the one connection that counts. The newest wins, because the older one is
-// usually the same headset before it slept.
-func (s *Server) take(conn net.Conn) {
+// take makes device the one connection that counts. The newest wins, so the desktop follows the person
+// from one device to another. The older one is told, or it would try to reconnect and take it back.
+func (s *Server) take(device *link) {
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.active != nil {
-		s.active.Close()
-	}
-	s.active = conn
+	older := s.active
+	s.active = device
 	if s.leave != nil {
 		s.leave.Stop()
 	}
+	if older != nil {
+		// Whatever the older device was doing with the microphone ends with it.
+		s.microphone.Stop()
+	}
+	s.mu.Unlock()
+	if older != nil {
+		go func() {
+			older.send(Event{Op: "moved"}, time.Second) // It may be long gone, so an error here means nothing.
+			older.Close()
+		}()
+	}
 }
 
-func (s *Server) release(conn net.Conn) {
+func (s *Server) release(device *link) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.active != conn {
+	if s.active != device {
 		return
 	}
 	s.active = nil
@@ -136,17 +158,13 @@ func (s *Server) release(conn net.Conn) {
 	})
 }
 
-func (s *Server) serve(ctx context.Context, conn net.Conn) {
+func (s *Server) serve(ctx context.Context, conn *link) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	context.AfterFunc(ctx, func() { conn.Close() })
 
-	var writing sync.Mutex
 	send := func(event Event) {
-		writing.Lock()
-		defer writing.Unlock()
-		conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
-		if writeEvent(conn, event) != nil {
+		if conn.send(event, 5*time.Second) != nil {
 			cancel()
 		}
 	}

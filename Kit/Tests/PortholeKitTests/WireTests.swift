@@ -32,6 +32,7 @@ private func shared(_ name: String) throws -> [Data] {
         .ready(width: 3840, height: 3600),
         .scene(RemoteScene(desktop: Region(x: 0, y: 0, width: 3840, height: 2160), width: 3840, height: 3600, windows: [window])),
         .problem("No room left for another window."),
+        .moved,
     ])
     #expect(try HelperWire.decode(Data(#"{"op":"from-the-future"}"#.utf8)) == nil)
 }

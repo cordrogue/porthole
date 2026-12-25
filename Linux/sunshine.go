@@ -61,7 +61,7 @@ func sunshineConfig(host string) string {
 		{"upnp", "disabled"},
 		{"system_tray", "disabled"},
 		{"controller", "disabled"},
-		// Encrypt when the headset asks. It does, except over Tailscale, which has already encrypted everything.
+		// Encrypt when the app asks. It does, except over Tailscale, which has already encrypted everything.
 		{"lan_encryption_mode", "1"},
 		{"wan_encryption_mode", "1"},
 		{"nvenc_preset", "1"},
@@ -184,7 +184,7 @@ var pinPattern = regexp.MustCompile(`^[0-9]{4}$`)
 // approve passes the PIN shown on the headset to Sunshine.
 func approve(pin string) error {
 	if !pinPattern.MatchString(pin) {
-		return errors.New("The PIN is the four digits shown on the headset.")
+		return errors.New("The PIN is the four digits shown in the app.")
 	}
 	password, err := os.ReadFile(inConfig("web-password"))
 	if err != nil {
@@ -231,7 +231,7 @@ func approve(pin string) error {
 	}
 	if list, ok := waiting["pairings"].([]any); status == 200 && ok {
 		if len(list) == 0 {
-			return errors.New("No headset is waiting to pair. Start pairing in Porthole on the headset first.")
+			return errors.New("Nothing is waiting to pair. Start pairing in the Porthole app first.")
 		}
 		if len(list) > 1 {
 			return errors.New("More than one device is asking to pair. Cancel the others and try again.")

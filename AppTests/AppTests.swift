@@ -9,9 +9,10 @@ final class AppTests: XCTestCase {
     override func setUp() async throws { continueAfterFailure = false }
 
     /// Settings as the app stores them, passed the way launch arguments override defaults.
-    private func launch(hosts: String = "[]", _ preferences: String = #"{"size":"uhd","fps":60,"sharpText":true,"separateWindows":true,"takeOver":false}"#) {
+    /// Without `paired`, the app starts with an empty keyring, and what it pairs with isn't kept with the real ones.
+    private func launch(paired: Bool = false, sample: Bool = false, _ preferences: String = #"{"size":"uhd","fps":60,"sharpText":true,"separateWindows":true,"takeOver":false}"#) {
         func data(_ json: String) -> String { "<" + Data(json.utf8).map { String(format: "%02x", $0) }.joined() + ">" }
-        app.launchArguments = ["-preferences", data(preferences)] + (hosts == "keep" ? [] : ["-hosts", data(hosts)])
+        app.launchArguments = ["-preferences", data(preferences)] + (paired ? [] : ["-keyring", "test-\(UUID().uuidString)"]) + (sample ? ["-sample", "YES"] : [])
         app.launch()
     }
 
@@ -34,6 +35,39 @@ final class AppTests: XCTestCase {
         XCTAssert(app.buttons["Pair"].waitForExistence(timeout: 20))
     }
 
+    /// Uses the made-up computer that debug builds have, so it needs no real one.
+    func testDesktopControls() {
+        launch(sample: true)
+        let computer = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sample'")).firstMatch
+        XCTAssert(computer.waitForExistence(timeout: 15))
+        computer.tap()
+        let desktop = app.descendants(matching: .any)["Desktop of Sample"].firstMatch
+        XCTAssert(desktop.waitForExistence(timeout: 10))
+        app.buttons["Windows"].firstMatch.tap()
+        let popOut = app.buttons["Pop Out Sample window"].firstMatch
+        XCTAssert(popOut.waitForExistence(timeout: 5))
+        popOut.tap()
+        let back = app.buttons["Return to Desktop"].firstMatch
+        XCTAssert(back.waitForExistence(timeout: 10))
+        back.tap()
+        XCTAssert(desktop.waitForExistence(timeout: 10))
+        app.buttons["Disconnect"].firstMatch.tap()
+        XCTAssert(computer.waitForExistence(timeout: 10))
+        computer.tap()
+        XCTAssert(desktop.waitForExistence(timeout: 10))
+        // Last, because an open panel hides everything behind it from the test.
+        app.buttons["Keys"].firstMatch.tap()
+        XCTAssert(app.buttons["Esc"].waitForExistence(timeout: 5))
+        for name in ["Esc", "Return", "Launch", "Full"] {
+            let key = app.buttons[name].firstMatch
+            XCTAssert(key.isHittable, "\(name) can't be reached")
+            #if os(iOS)
+            // A key cut off by the edge still counts as reachable, so check where its edges are.
+            XCTAssert(app.windows.firstMatch.frame.contains(key.frame), "\(name) is cut off")
+            #endif
+        }
+    }
+
     private func pair(_ address: String) {
         app.buttons["Add Computer"].firstMatch.tap()
         let field = app.textFields["Name or address"]
@@ -45,14 +79,18 @@ final class AppTests: XCTestCase {
     /// Taps a spot given as fractions from the top left. XCUITest on visionOS counts a coordinate's
     /// offset from the element's center instead, with up as positive.
     private func tap(_ element: XCUIElement, _ x: Double, _ y: Double) {
+        #if os(visionOS)
         element.coordinate(withNormalizedOffset: CGVector(dx: x - 0.5, dy: 0.5 - y)).tap()
+        #else
+        element.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).tap()
+        #endif
     }
 
     /// Pairs with a real computer, streams from it and disconnects. Needs PORTHOLE_HOST, someone to enter the PIN it
     /// prints and, to test separate windows, PORTHOLE_WINDOW with the title of a spare one.
     func testLiveComputer() throws {
         guard let live else { throw XCTSkip("Set TEST_RUNNER_PORTHOLE_HOST to a computer's address.") }
-        launch(hosts: "keep")
+        launch(paired: true)
         let known = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", live)).firstMatch
         if !known.waitForExistence(timeout: 6) {
             pair(live)
@@ -85,13 +123,13 @@ final class AppTests: XCTestCase {
         sleep(1)
         tap(desktop, 0.3, 0.3)
         // A locked computer turns its screens off after five seconds. The helper has to keep this one on.
-        let asleep = app.staticTexts["The computer's screen is asleep. Pinch it to wake it."]
+        let asleep = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "The computer's screen is asleep")).firstMatch
         XCTAssertFalse(asleep.waitForExistence(timeout: 9))
         disconnect.firstMatch.tap()
         XCTAssert(known.waitForExistence(timeout: 10))
         // Every pinch has to have gone out as a click, the last one in the right place.
         app.buttons["Diagnostics"].firstMatch.tap()
-        let log = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '[vision]'")).firstMatch
+        let log = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '] streaming' OR label CONTAINS '] app '")).firstMatch
         XCTAssert(log.waitForExistence(timeout: 5))
         let session = log.label.components(separatedBy: "streaming").last ?? ""
         let clicks = session.matches(of: /(\d+) clicks/).compactMap { Int($0.1) }.reduce(0, +)
@@ -105,7 +143,7 @@ final class AppTests: XCTestCase {
         guard let live, ProcessInfo.processInfo.environment["PORTHOLE_DROP"] != nil else {
             throw XCTSkip("Set TEST_RUNNER_PORTHOLE_HOST and TEST_RUNNER_PORTHOLE_DROP.")
         }
-        launch(hosts: "keep")
+        launch(paired: true)
         let known = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", live)).firstMatch
         XCTAssert(known.waitForExistence(timeout: 10), "pair with testLiveComputer first")
         known.tap()

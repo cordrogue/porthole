@@ -9,13 +9,19 @@ struct PortholeApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
+                #if os(visionOS)
                 if session.showsDesktop { Desktop() } else { Computers().glassBackgroundEffect() }
+                #else
+                if session.showsDesktop { Desktop() } else { Computers() }
+                #endif
             }
             .environment(session)
         }
+        #if os(visionOS)
         // Plain, because the standard glass rounds off the corners of the desktop.
         .windowStyle(.plain)
         .defaultSize(Shape.list)
+        #endif
         .onChange(of: scenePhase) { _, new in
             session.journal.note("app \(new)")
             switch new {
@@ -25,6 +31,7 @@ struct PortholeApp: App {
             }
         }
 
+        #if os(visionOS)
         // One of these for each Linux window that has been popped out.
         WindowGroup(id: "window", for: String.self) { $id in
             if let id { Popout(id: id).environment(session) }
@@ -38,5 +45,6 @@ struct PortholeApp: App {
         }
         .restorationBehavior(.disabled)
         .defaultLaunchBehavior(.suppressed)
+        #endif
     }
 }

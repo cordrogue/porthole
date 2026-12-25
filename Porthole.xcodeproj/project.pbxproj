@@ -7,16 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		3E3EB6BD1D179B7AC8B65D72 /* PortholeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */; };
-		5A4C3BC2447099DD6FAC0158 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A51D21169A12B1892DA7E9 /* Journal.swift */; };
-		648B3A81850DD7EE838C2E89 /* Desktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF741583C6830BCEBB919C6F /* Desktop.swift */; };
-		7229A25CD4AC68D7E5AB07C4 /* VideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38EF035D83AC16D477A7973 /* VideoView.swift */; };
-		AA63E1AF7C4C560ADE438372 /* AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2C484A9B76A9BE33114D61 /* AppTests.swift */; };
-		C63239667F4FE4FDEF5A15CC /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89FDD532C0E0B0B28E403A8E /* Voice.swift */; };
+		084D5F45AA69C7F6C5173DE1 /* Computers.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBB50C763B917766336807DF /* Computers.swift */; };
+		190CB4349E5A18956E7DE60D /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD8C04B6BD168FEC7788E10 /* Session.swift */; };
+		3B38B9C860A53AD726A751F0 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35D3461A153AC6421E842A36 /* Controls.swift */; };
+		520B7C62E7E795E674D620BF /* PortholeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5663DF3F742FF2203537922C /* PortholeApp.swift */; };
+		5C3A36BC6DCF1F8FDAD28B10 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = E92B53926E41CA1CA0A1C85B /* Journal.swift */; };
+		5F0A406288B4329E91A1FAEA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AFACCED60DB0D9A62E7F4287 /* Assets.xcassets */; };
+		B71E1863E902C595D579A52B /* PhoneDesktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7FBB0B9B95763C31443176 /* PhoneDesktop.swift */; };
 		C956DBE2BEA81FBA77DE52C4 /* PortholeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 192D5A64A54E7FB88509237F /* PortholeKit */; };
-		CB11C9EFE84B69577AF69CC7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */; };
-		EAD4104F5AD8CD6ACA37A058 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065EEB57B449B6F91A306FDB /* Session.swift */; };
-		FC1E9107DB9AC197EDDEF928 /* Computers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC43F282533F5E33B5D0C6D /* Computers.swift */; };
+		CE2571956A930993F196A1D9 /* VisionDesktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B3D42B377A96B4506221A3 /* VisionDesktop.swift */; };
+		CE5A2F06CA37A0194333318C /* AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103E166101BF4BE657A839C8 /* AppTests.swift */; };
+		E6C527860E9BEB57DCEA6D66 /* VideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306EDCADA2C22BF76432454C /* VideoView.swift */; };
+		FFDAE57A8A40E0ADCD56C720 /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E964F1CDC0635B93B9834C7 /* Voice.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -30,18 +32,20 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		065EEB57B449B6F91A306FDB /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
-		1E2C484A9B76A9BE33114D61 /* AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTests.swift; sourceTree = "<group>"; };
-		20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		89FDD532C0E0B0B28E403A8E /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		103E166101BF4BE657A839C8 /* AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTests.swift; sourceTree = "<group>"; };
+		1E964F1CDC0635B93B9834C7 /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		306EDCADA2C22BF76432454C /* VideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoView.swift; sourceTree = "<group>"; };
+		35D3461A153AC6421E842A36 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		3D7FBB0B9B95763C31443176 /* PhoneDesktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneDesktop.swift; sourceTree = "<group>"; };
+		5663DF3F742FF2203537922C /* PortholeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortholeApp.swift; sourceTree = "<group>"; };
+		AFACCED60DB0D9A62E7F4287 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1B3D42B377A96B4506221A3 /* VisionDesktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionDesktop.swift; sourceTree = "<group>"; };
 		B20FC3BFF1E898233BB1F1B1 /* PortholeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PortholeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD8FFC396F4A41626A6E3AE4 /* Kit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Kit; path = Kit; sourceTree = SOURCE_ROOT; };
-		D38EF035D83AC16D477A7973 /* VideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoView.swift; sourceTree = "<group>"; };
-		E1A51D21169A12B1892DA7E9 /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Journal.swift; sourceTree = "<group>"; };
-		ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortholeApp.swift; sourceTree = "<group>"; };
+		CBB50C763B917766336807DF /* Computers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Computers.swift; sourceTree = "<group>"; };
+		CBD8C04B6BD168FEC7788E10 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		E92B53926E41CA1CA0A1C85B /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Journal.swift; sourceTree = "<group>"; };
 		EE6569288DE2C735DC539E32 /* Porthole.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Porthole.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		FDC43F282533F5E33B5D0C6D /* Computers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Computers.swift; sourceTree = "<group>"; };
-		FF741583C6830BCEBB919C6F /* Desktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Desktop.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +60,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		32CE3725454462B4D8D7D3BD /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				103E166101BF4BE657A839C8 /* AppTests.swift */,
+			);
+			path = AppTests;
+			sourceTree = "<group>";
+		};
 		62E24E4918BE938C232EC716 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -68,9 +80,9 @@
 		6513EAE3744ACF46366C3B35 = {
 			isa = PBXGroup;
 			children = (
+				B4A560A4A48FCD33CCEF17B0 /* App */,
+				32CE3725454462B4D8D7D3BD /* AppTests */,
 				9BA553FF8DA56363369A2CCA /* Packages */,
-				D96F71AC36157D1AE0654948 /* Vision */,
-				F8CF47A9A4FFD3439DA9924E /* VisionTests */,
 				62E24E4918BE938C232EC716 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -83,27 +95,21 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
-		D96F71AC36157D1AE0654948 /* Vision */ = {
+		B4A560A4A48FCD33CCEF17B0 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */,
-				FDC43F282533F5E33B5D0C6D /* Computers.swift */,
-				FF741583C6830BCEBB919C6F /* Desktop.swift */,
-				E1A51D21169A12B1892DA7E9 /* Journal.swift */,
-				ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */,
-				065EEB57B449B6F91A306FDB /* Session.swift */,
-				D38EF035D83AC16D477A7973 /* VideoView.swift */,
-				89FDD532C0E0B0B28E403A8E /* Voice.swift */,
+				AFACCED60DB0D9A62E7F4287 /* Assets.xcassets */,
+				CBB50C763B917766336807DF /* Computers.swift */,
+				35D3461A153AC6421E842A36 /* Controls.swift */,
+				E92B53926E41CA1CA0A1C85B /* Journal.swift */,
+				3D7FBB0B9B95763C31443176 /* PhoneDesktop.swift */,
+				5663DF3F742FF2203537922C /* PortholeApp.swift */,
+				CBD8C04B6BD168FEC7788E10 /* Session.swift */,
+				306EDCADA2C22BF76432454C /* VideoView.swift */,
+				B1B3D42B377A96B4506221A3 /* VisionDesktop.swift */,
+				1E964F1CDC0635B93B9834C7 /* Voice.swift */,
 			);
-			path = Vision;
-			sourceTree = "<group>";
-		};
-		F8CF47A9A4FFD3439DA9924E /* VisionTests */ = {
-			isa = PBXGroup;
-			children = (
-				1E2C484A9B76A9BE33114D61 /* AppTests.swift */,
-			);
-			path = VisionTests;
+			path = App;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -193,7 +199,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CB11C9EFE84B69577AF69CC7 /* Assets.xcassets in Resources */,
+				5F0A406288B4329E91A1FAEA /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -204,13 +210,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FC1E9107DB9AC197EDDEF928 /* Computers.swift in Sources */,
-				648B3A81850DD7EE838C2E89 /* Desktop.swift in Sources */,
-				5A4C3BC2447099DD6FAC0158 /* Journal.swift in Sources */,
-				3E3EB6BD1D179B7AC8B65D72 /* PortholeApp.swift in Sources */,
-				EAD4104F5AD8CD6ACA37A058 /* Session.swift in Sources */,
-				7229A25CD4AC68D7E5AB07C4 /* VideoView.swift in Sources */,
-				C63239667F4FE4FDEF5A15CC /* Voice.swift in Sources */,
+				084D5F45AA69C7F6C5173DE1 /* Computers.swift in Sources */,
+				3B38B9C860A53AD726A751F0 /* Controls.swift in Sources */,
+				5C3A36BC6DCF1F8FDAD28B10 /* Journal.swift in Sources */,
+				B71E1863E902C595D579A52B /* PhoneDesktop.swift in Sources */,
+				520B7C62E7E795E674D620BF /* PortholeApp.swift in Sources */,
+				190CB4349E5A18956E7DE60D /* Session.swift in Sources */,
+				E6C527860E9BEB57DCEA6D66 /* VideoView.swift in Sources */,
+				CE2571956A930993F196A1D9 /* VisionDesktop.swift in Sources */,
+				FFDAE57A8A40E0ADCD56C720 /* Voice.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -218,7 +226,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA63E1AF7C4C560ADE438372 /* AppTests.swift in Sources */,
+				CE5A2F06CA37A0194333318C /* AppTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -237,18 +245,25 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Porthole connects to your computer to show its screen here.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use the headset as your computer's microphone.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use this device as your computer's microphone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Porthole turns your speech into text to type on your computer.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole;
-				SDKROOT = xros;
-				TARGETED_DEVICE_FAMILY = 7;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,7";
 			};
 			name = Release;
 		};
@@ -287,7 +302,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -302,11 +317,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Porthole;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				MARKETING_VERSION = 0.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MARKETING_VERSION = 0.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = xros;
+				SDKROOT = auto;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -318,18 +334,25 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Porthole connects to your computer to show its screen here.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use the headset as your computer's microphone.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use this device as your computer's microphone.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Porthole turns your speech into text to type on your computer.";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]" = YES;
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole;
-				SDKROOT = xros;
-				TARGETED_DEVICE_FAMILY = 7;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,7";
 			};
 			name = Debug;
 		};
@@ -343,8 +366,12 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole.uitests;
-				SDKROOT = xros;
-				TARGETED_DEVICE_FAMILY = 7;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,7";
 				TEST_TARGET_NAME = Porthole;
 			};
 			name = Release;
@@ -384,7 +411,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -405,12 +432,13 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Porthole;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				MARKETING_VERSION = 0.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MARKETING_VERSION = 0.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = xros;
+				SDKROOT = auto;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -428,8 +456,12 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole.uitests;
-				SDKROOT = xros;
-				TARGETED_DEVICE_FAMILY = 7;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,7";
 				TEST_TARGET_NAME = Porthole;
 			};
 			name = Debug;

@@ -548,7 +548,7 @@ func TestSession(t *testing.T) {
 	server := &Server{}
 	here, there := net.Pipe()
 	defer here.Close()
-	go server.serve(t.Context(), there)
+	go server.serve(t.Context(), &link{Conn: there})
 	command, _ := json.Marshal(Command{Op: "screen", Screen: &ScreenRequest{Width: 1920, Height: 1080, FPS: 60, Scale: 1}})
 	message := append(binary.BigEndian.AppendUint32(nil, uint32(len(command)+1)), kindJSON)
 	go here.Write(append(message, command...))
@@ -567,4 +567,27 @@ func TestSession(t *testing.T) {
 		t.Errorf("%+v", seen)
 	}
 	server.desk.Down()
+}
+
+func TestOpeningOnAnotherDeviceTellsTheFirst(t *testing.T) {
+	server := &Server{}
+	phone, phoneLink := net.Pipe()
+	headset, headsetLink := net.Pipe()
+	defer phone.Close()
+	defer headset.Close()
+	first, second := &link{Conn: headsetLink}, &link{Conn: phoneLink}
+	server.take(first)
+	server.take(second)
+	headset.SetDeadline(time.Now().Add(5 * time.Second))
+	_, body, err := readMessage(headset)
+	if err != nil || string(body) != `{"op":"moved"}` {
+		t.Errorf("the first device heard %q (%v)", body, err)
+	}
+	if _, _, err := readMessage(headset); err != io.EOF {
+		t.Error("the first device is still connected:", err)
+	}
+	server.release(first)
+	if server.active != second || server.leave != nil {
+		t.Error("the first device leaving disturbed the second")
+	}
 }

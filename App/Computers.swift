@@ -16,7 +16,7 @@ struct Computers: View {
                         Text(step)
                         Button("Cancel") { session.disconnect() }
                     }
-                } else if session.hosts.isEmpty {
+                } else if session.computers.isEmpty {
                     ContentUnavailableView {
                         Label("No Computers", systemImage: "display")
                     } description: {
@@ -25,15 +25,12 @@ struct Computers: View {
                         Button("Add Computer") { sheet = .add }
                     }
                 } else {
-                    List(session.hosts) { host in
-                        Button { session.connect(host) } label: {
-                            Label {
-                                Text(host.name)
-                                Text(host.helperPort == nil ? "\(host.address), without the Porthole helper" : host.address).font(.caption).foregroundStyle(.secondary)
-                            } icon: { Image(systemName: "display") }
+                    List {
+                        Section {
+                            ForEach(session.computers) { row($0) }
+                        } footer: {
+                            Text("iCloud Keychain keeps this list the same on your iPhone and Vision Pro.")
                         }
-                        .swipeActions { Button("Remove", role: .destructive) { session.hosts.removeAll { $0.id == host.id } } }
-                        .contextMenu { Button("Remove", systemImage: "trash", role: .destructive) { session.hosts.removeAll { $0.id == host.id } } }
                     }
                 }
             }
@@ -49,7 +46,11 @@ struct Computers: View {
                 if let notice = session.notice { Text(notice).multilineTextAlignment(.center).padding() }
             }
         }
+        #if os(visionOS)
         .windowShape(Shape.list, keepsProportions: false)
+        #endif
+        // A computer paired on another device arrives without notice.
+        .task { while !Task.isCancelled { session.reload(); try? await Task.sleep(for: .seconds(5)) } }
         .sheet(item: $sheet) { sheet in
             switch sheet {
             case .add: AddComputer()
@@ -57,6 +58,18 @@ struct Computers: View {
             case .diagnostics: Diagnostics()
             }
         }
+    }
+
+    private func row(_ computer: Computer) -> some View {
+        let host = computer.host
+        return Button { session.connect(computer) } label: {
+            Label {
+                Text(host.name)
+                Text(host.helperPort == nil ? "\(host.address), without the Porthole helper" : host.address).font(.caption).foregroundStyle(.secondary)
+            } icon: { Image(systemName: "display") }
+        }
+        .swipeActions { Button("Remove", role: .destructive) { session.remove(computer) } }
+        .contextMenu { Button("Remove", systemImage: "trash", role: .destructive) { session.remove(computer) } }
     }
 }
 
@@ -73,7 +86,7 @@ private struct AddComputer: View {
             VStack(spacing: 20) {
                 if let pin {
                     Text("On the computer, run").foregroundStyle(.secondary)
-                    Text("porthole pair \(pin)").font(.system(size: 40, weight: .semibold, design: .monospaced)).textSelection(.enabled)
+                    Text("porthole pair \(pin)").font(.system(size: 40, weight: .semibold, design: .monospaced)).minimumScaleFactor(0.5).lineLimit(1).textSelection(.enabled)
                     Text("If it only has Sunshine, enter \(pin) on the PIN page of Sunshine's web interface.").font(.callout).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     ProgressView()
                 } else {
@@ -89,7 +102,9 @@ private struct AddComputer: View {
             .navigationTitle("Add Computer")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
+        #if os(visionOS)
         .frame(width: 600, height: 400)
+        #endif
         .onDisappear { work?.cancel() }
     }
 
@@ -120,7 +135,7 @@ private struct Settings: View {
             Form {
                 Section("Screen") {
                     Picker("Size", selection: $session.preferences.size) {
-                        ForEach(Preferences.Size.allCases) { Text("\($0.name), \($0.screen.width) × \($0.screen.height)").tag($0) }
+                        ForEach(Preferences.Size.choices) { size in Text(size.screen.map { "\(size.name), \($0.width) × \($0.height)" } ?? size.name).tag(size) }
                     }
                     Picker("Frames per second", selection: $session.preferences.fps) { ForEach([30, 60, 90, 120], id: \.self) { Text("\($0)") } }
                     Toggle("Sharp colored text", isOn: $session.preferences.sharpText)
@@ -136,13 +151,15 @@ private struct Settings: View {
                 Section("Network") {
                     Toggle("Choose the data limit automatically", isOn: Binding { session.preferences.megabits == nil } set: { session.preferences.megabits = $0 ? nil : 80 })
                     if let limit = session.preferences.megabits {
-                        LabeledContent("Up to \(limit) Mbps") { Slider(value: Binding { Double(limit) } set: { session.preferences.megabits = Int($0) }, in: 10...300, step: 10).frame(width: 260) }
+                        LabeledContent("Up to \(limit) Mbps") { Slider(value: Binding { Double(limit) } set: { session.preferences.megabits = Int($0) }, in: 10...300, step: 10).frame(maxWidth: 260) }
                     }
                 }
             }
             .navigationTitle("Settings")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+        #if os(visionOS)
         .frame(width: 640, height: 620)
+        #endif
     }
 }

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "PortholeKit",
-    platforms: [.macOS(.v15), .visionOS(.v26)],
+    platforms: [.macOS(.v15), .visionOS(.v26), .iOS(.v26)],
     products: [.library(name: "PortholeKit", targets: ["PortholeKit"])],
     targets: [
         // Moonlight's network core, copied in by update-core.sh, plus Apple crypto in place of OpenSSL.

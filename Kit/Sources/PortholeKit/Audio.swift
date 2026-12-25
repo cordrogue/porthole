@@ -10,6 +10,7 @@ final class Audio: @unchecked Sendable {
     private var ring = Ring(capacity: 1)
     /// Gets the left channel of everything that arrives, for measuring. Set before starting.
     var onSound: (@Sendable ([Float]) -> Void)?
+    private var watching: [NSObjectProtocol] = []
 
     /// Sets up decoding. Returns the format it produces, or nil without a system Opus decoder.
     @discardableResult
@@ -52,12 +53,32 @@ final class Audio: @unchecked Sendable {
             #endif
             try engine.start()
             self.engine = engine
+            keepPlaying(engine)
         } catch {
             Stream.log?("no sound: \(error.localizedDescription)")
         }
     }
 
+    /// Putting in AirPods or taking a call stops the engine, and nothing starts it again by itself.
+    private func keepPlaying(_ engine: AVAudioEngine) {
+        let resume: @Sendable (Notification) -> Void = { _ in
+            guard !engine.isRunning else { return }
+            #if !os(macOS)
+            try? AVAudioSession.sharedInstance().setActive(true)
+            #endif
+            do { try engine.start() } catch { Stream.log?("sound stopped: \(error.localizedDescription)") }
+        }
+        watching = [NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main, using: resume)]
+        #if !os(macOS)
+        watching.append(NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+            if note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.ended.rawValue { resume(note) }
+        })
+        #endif
+    }
+
     func stop() {
+        watching.forEach(NotificationCenter.default.removeObserver)
+        watching = []
         engine?.stop()
         (engine, converter, packet, pcm) = (nil, nil, nil, nil)
     }

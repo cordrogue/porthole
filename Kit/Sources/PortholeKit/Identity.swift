@@ -3,7 +3,7 @@ import Security
 
 /// This device's key and certificate. A computer that has paired recognizes the certificate,
 /// so there is no password. Both the video host and the Linux helper check the same one.
-public struct Identity: Codable, Sendable {
+public struct Identity: Codable, Sendable, Equatable {
     /// PKCS#1 RSA private key.
     let key: Data
     public let certificate: Data

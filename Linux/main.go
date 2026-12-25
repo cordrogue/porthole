@@ -18,7 +18,7 @@ import (
 
 const usage = `porthole setup         Install and start Porthole for this user
 porthole setup --lan   Also open the firewall to devices that aren't on Tailscale
-porthole pair <PIN>    Approve the headset showing this PIN
+porthole pair <PIN>    Approve the device showing this PIN
 porthole status        Check that everything Porthole needs is here
 porthole restore       Turn this computer's own screens back on
 porthole serve         Run in the foreground (the background service does this)
@@ -39,7 +39,7 @@ func main() {
 		if len(arguments) != 2 {
 			err = errors.New("Usage: porthole pair <PIN>")
 		} else if err = approve(arguments[1]); err == nil {
-			fmt.Println("Paired. The headset can connect now.")
+			fmt.Println("Paired. It can connect now.")
 		}
 	case "status":
 		err = status()
@@ -127,7 +127,7 @@ func setup(lan bool) error {
 			return err
 		}
 	}
-	fmt.Println("Porthole is running. On the headset, add this computer, then run here: porthole pair <PIN>")
+	fmt.Println("Porthole is running. In the app, add this computer, then run here: porthole pair <PIN>")
 	return nil
 }
 

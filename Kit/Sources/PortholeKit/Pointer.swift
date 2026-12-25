@@ -35,6 +35,75 @@ public struct Placement: Sendable, Equatable {
     }
 }
 
+/// Zooms into part of a region, for screens too small to show all of it at a readable size.
+public struct Viewport: Sendable, Equatable {
+    /// 1 shows the whole region.
+    public private(set) var zoom = 1.0
+    /// The video pixel in the middle of the view.
+    private var center: Point?
+    public static let most = 6.0
+
+    public init() {}
+
+    /// The part of `region` to show. It keeps at least `least` of zoom, whatever the person chose.
+    public func visible(_ region: Region, viewWidth: Double, viewHeight: Double, least: Double = 1) -> Region {
+        let scale = Placement(region: region, viewWidth: viewWidth, viewHeight: viewHeight).scale * max(zoom, least)
+        guard scale > 0, !region.isEmpty else { return region }
+        let width = min(region.width, viewWidth / scale), height = min(region.height, viewHeight / scale)
+        let center = center ?? Point(region.x + region.width / 2, region.y + region.height / 2)
+        return Region(x: min(max(center.x - width / 2, region.x), region.x + region.width - width),
+                      y: min(max(center.y - height / 2, region.y), region.y + region.height - height), width: width, height: height)
+    }
+
+    /// How much zoom makes the region as wide as the view.
+    public static func filling(_ region: Region, viewWidth: Double, viewHeight: Double) -> Double {
+        let scale = Placement(region: region, viewWidth: viewWidth, viewHeight: viewHeight).scale
+        return region.width > 0 && scale > 0 ? max(viewWidth / region.width / scale, 1) : 1
+    }
+
+    /// Two fingers spread by `factor` while their midpoint went from one place in the view to another.
+    /// What was between the fingers stays between them.
+    public mutating func pinch(by factor: Double, from: Point, to: Point, in region: Region, viewWidth: Double, viewHeight: Double, least: Double = 1) {
+        let held = Placement(region: visible(region, viewWidth: viewWidth, viewHeight: viewHeight, least: least), viewWidth: viewWidth, viewHeight: viewHeight).video(from)
+        zoom = min(max(max(zoom, least) * factor, 1), Self.most)
+        let scale = Placement(region: region, viewWidth: viewWidth, viewHeight: viewHeight).scale * max(zoom, least)
+        guard scale > 0 else { return }
+        center = Point(held.x - (to.x - viewWidth / 2) / scale, held.y - (to.y - viewHeight / 2) / scale)
+        // Kept within reach, or dragging past the edge would have to be undone before anything moved again.
+        let shown = visible(region, viewWidth: viewWidth, viewHeight: viewHeight, least: least)
+        center = Point(shown.x + shown.width / 2, shown.y + shown.height / 2)
+    }
+
+    /// Moves only as far as it takes to bring a place into view.
+    public mutating func reveal(_ place: Point, in region: Region, viewWidth: Double, viewHeight: Double, least: Double = 1) {
+        let shown = visible(region, viewWidth: viewWidth, viewHeight: viewHeight, least: least)
+        let margin = Point(shown.width * 0.1, shown.height * 0.1)
+        center = Point(min(max(shown.x + shown.width / 2, place.x - shown.width / 2 + margin.x), place.x + shown.width / 2 - margin.x),
+                       min(max(shown.y + shown.height / 2, place.y - shown.height / 2 + margin.y), place.y + shown.height / 2 - margin.y))
+    }
+
+    public mutating func reset() { self = Viewport() }
+}
+
+/// The size of the computer's virtual screen, and how many of its pixels make up one of Hyprland's layout units.
+public struct ScreenSize: Codable, Sendable, Equatable {
+    public var width, height: Int
+    public var scale: Double
+    public init(_ width: Int, _ height: Int, _ scale: Double) { (self.width, self.height, self.scale) = (width, height, scale) }
+
+    /// One video pixel for each pixel of a view, given its size in points. Hyprland needs whole layout units at this
+    /// scale, and video needs even sizes, so both sides are multiples of four.
+    public static func fitting(width: Double, height: Double, pixelsPerPoint: Double) -> ScreenSize {
+        // Very thin shapes grow, because the computer turns down anything smaller than 640 by 480.
+        let grow = max(1, 640 / max(width * pixelsPerPoint, 1), 480 / max(height * pixelsPerPoint, 1))
+        func side(_ points: Double) -> Int { min(Int((points * pixelsPerPoint * grow / 4).rounded(.down)) * 4, 4096) }
+        return ScreenSize(max(side(width), 640), max(side(height), 480), 2)
+    }
+
+    /// Rows under the desktop for windows on their own, within what the decoder keeps up with.
+    public var room: Int { min(height * 2 / 3, 4096 - height) & ~3 }
+}
+
 public enum PointerAction: Sendable, Equatable {
     case move(Point)
     case button(PointerButton, down: Bool)

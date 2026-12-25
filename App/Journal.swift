@@ -5,6 +5,11 @@ import SwiftUI
 /// It never records typed text, dictated words, keys or window titles.
 @MainActor @Observable
 final class Journal {
+    #if os(visionOS)
+    private static let device = "vision"
+    #else
+    private static let device = "phone"
+    #endif
     private(set) var lines: [String] = []
     @ObservationIgnored var onLine: ((String) -> Void)?
     @ObservationIgnored private let file = URL.cachesDirectory.appending(path: "porthole.log")
@@ -14,7 +19,7 @@ final class Journal {
     }
 
     func note(_ text: String) {
-        let line = "\(Date().ISO8601Format(.init(includingFractionalSeconds: true))) [vision] \(text.prefix(500))"
+        let line = "\(Date().ISO8601Format(.init(includingFractionalSeconds: true))) [\(Self.device)] \(text.prefix(500))"
         lines.append(line)
         if lines.count > 800 { lines.removeFirst(400) }
         try? lines.joined(separator: "\n").write(to: file, atomically: true, encoding: .utf8)
@@ -43,6 +48,8 @@ struct Diagnostics: View {
                 ToolbarItem(placement: .primaryAction) { ShareLink(item: text) }
             }
         }
+        #if os(visionOS)
         .frame(minWidth: 700, minHeight: 480)
+        #endif
     }
 }

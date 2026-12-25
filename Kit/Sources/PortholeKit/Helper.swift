@@ -15,9 +15,12 @@ public struct RemoteWindow: Codable, Sendable, Equatable, Identifiable {
     public var app: String
     /// Where the window is in the video.
     public var region: Region
-    /// True when it has its own window on the headset.
+    /// True when it has a place of its own in the video, outside the desktop.
     public var out: Bool
     public var focused: Bool
+    public init(id: String, title: String, app: String, region: Region, out: Bool, focused: Bool) {
+        (self.id, self.title, self.app, self.region, self.out, self.focused) = (id, title, app, region, out, focused)
+    }
 }
 
 /// Everything the helper reports about the desktop, sent whenever it changes.
@@ -30,7 +33,7 @@ public struct RemoteScene: Codable, Sendable, Equatable {
     public init(desktop: Region, width: Int, height: Int, windows: [RemoteWindow]) { (self.desktop, self.width, self.height, self.windows) = (desktop, width, height, windows) }
 }
 
-/// How the headset would like the computer's virtual screen.
+/// How the app would like the computer's virtual screen.
 public struct ScreenRequest: Codable, Sendable, Equatable {
     public var width: Int
     public var height: Int
@@ -62,6 +65,8 @@ public enum HelperEvent: Sendable, Equatable {
     case ready(width: Int, height: Int)
     case scene(RemoteScene)
     case problem(String)
+    /// Another device has opened this computer, so this one should let go.
+    case moved
 }
 
 /// The bytes shared with Linux/wire.go. Each message is a four-byte length, a kind byte, then the body.
@@ -132,6 +137,7 @@ public enum HelperWire {
         case "ready": return .ready(width: message.width ?? 0, height: message.height ?? 0)
         case "scene": return message.scene.map(HelperEvent.scene)
         case "problem": return .problem(message.text ?? "The computer reported a problem.")
+        case "moved": return .moved
         default: return nil
         }
     }

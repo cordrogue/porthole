@@ -87,6 +87,7 @@ func stream(_ address: String, saved: Saved, _ options: [String]) async throws {
             switch event {
             case .ready(let width, let height): print("screen ready \(width)x\(height)"); break waiting
             case .problem(let text): fail(text)
+            case .moved: fail("Another device opened this computer.")
             case .scene: continue
             }
         }

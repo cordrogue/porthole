@@ -33,7 +33,7 @@ func typeText(text string, environment []string) error {
 	return nil
 }
 
-// Microphone makes the headset's microphone an input on this computer.
+// Microphone makes the device's microphone an input on this computer.
 type Microphone struct {
 	mu       sync.Mutex
 	pipe     *os.File

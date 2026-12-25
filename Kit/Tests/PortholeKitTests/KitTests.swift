@@ -103,6 +103,49 @@ import Testing
     #expect(placement.video(Point(900, 700)) == Point(2599, 3059))
 }
 
+@Test func zoomsAroundTheFingers() {
+    let desktop = Region(x: 0, y: 0, width: 2000, height: 1000)
+    var view = Viewport()
+    func shown(_ least: Double = 1) -> Region { view.visible(desktop, viewWidth: 1000, viewHeight: 500, least: least) }
+    func under(_ point: Point) -> Point { Placement(region: shown(), viewWidth: 1000, viewHeight: 500).video(point) }
+    #expect(shown() == desktop)
+
+    let fingers = Point(250, 125), held = under(fingers)
+    view.pinch(by: 2, from: fingers, to: fingers, in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown() == Region(x: 250, y: 125, width: 1000, height: 500))
+    #expect(under(fingers) == held, "what's between the fingers stays there")
+    view.pinch(by: 1, from: fingers, to: Point(150, 125), in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown().x == 350, "two fingers also move it")
+    view.pinch(by: 1, from: Point(900, 0), to: Point(-5000, 0), in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown().x == 1000, "stops at the edge")
+    view.reveal(Point(1500, 300), in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown().x == 1000, "already in view, so nothing moves")
+    view.reveal(Point(100, 300), in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown().x == 0)
+    view.pinch(by: 0.01, from: fingers, to: fingers, in: desktop, viewWidth: 1000, viewHeight: 500)
+    #expect(shown() == desktop, "never smaller than the whole")
+
+    // With the keyboard up, a tall desktop keeps its width and shows the part being used.
+    let tall = Region(x: 0, y: 0, width: 1000, height: 1500)
+    let least = Viewport.filling(tall, viewWidth: 500, viewHeight: 300)
+    view.reset()
+    view.reveal(Point(500, 1400), in: tall, viewWidth: 500, viewHeight: 300, least: least)
+    let part = view.visible(tall, viewWidth: 500, viewHeight: 300, least: least)
+    #expect(part.width == 1000 && part.height == 600 && part.y == 860)
+}
+
+@Test func fitsTheScreenItsOn() {
+    // iPhone Duo closed, open, and half folded.
+    #expect(ScreenSize.fitting(width: 466, height: 678, pixelsPerPoint: 3) == ScreenSize(1396, 2032, 2))
+    #expect(ScreenSize.fitting(width: 951, height: 669, pixelsPerPoint: 3) == ScreenSize(2852, 2004, 2))
+    #expect(ScreenSize.fitting(width: 951, height: 300, pixelsPerPoint: 3) == ScreenSize(2852, 900, 2))
+    let sliver = ScreenSize.fitting(width: 600, height: 40, pixelsPerPoint: 3)
+    #expect(sliver.height >= 480 && sliver.width % 4 == 0 && sliver.width <= 4096)
+    for size in [ScreenSize(3840, 2160, 2), ScreenSize(5120, 2880, 2), ScreenSize(1396, 2032, 2), ScreenSize(2004, 2852, 2)] {
+        #expect(size.room > 0 && size.room % 4 == 0 && size.height + size.room <= 4096)
+    }
+}
+
 @Test func pinchesClickScrollDragAndRightClick() {
     var pinch = PinchPointer()
     let home = Point(100, 100)
