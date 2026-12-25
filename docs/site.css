@@ -58,6 +58,7 @@ nav { justify-content: space-between; height: clamp(70px, 9.5svh, 108px) }
 .github::before { content: ""; position: absolute; left: 0; height: 18px; border-left: 1px solid var(--line) }
 .vista { color: #06182b; background: #08141e; isolation: isolate; position: relative; overflow: clip }
 .vista::before {
+  filter: saturate(80%);
   content: "";
   position: absolute;
   inset: 0 0 auto;
