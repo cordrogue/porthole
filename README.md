@@ -4,7 +4,7 @@ Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your edit
 
 [Project site](https://cordrogue.github.io/porthole/) · [Privacy](https://cordrogue.github.io/porthole/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/porthole/issues)
 
-**Pre-release.** The planned App Store edition includes a free sample workspace and repeatable one-hour connections to a real computer. Unlimited sessions cost US $25 per year (auto-renewing) or US $49 once. Apple handles purchases and restoration. Source, the Linux companion and build instructions are available here without charge.
+**Pre-release.** The planned App Store edition includes a free sample workspace and repeatable one-hour connections to a real computer. Unlimited sessions cost US $19 per year (auto-renewing) or US $49 once. Apple handles purchases and restoration. Source, the Linux companion and build instructions are available here without charge.
 
 ## Compatibility
 
