@@ -1,0 +1,3 @@
+{"op":"ready","width":3840,"height":3600}
+{"op":"scene","scene":{"desktop":{"x":0,"y":0,"width":3840,"height":2160},"width":3840,"height":3600,"windows":[{"id":"0x55d0","title":"~/code","app":"Alacritty","region":{"x":0,"y":2160,"width":1600,"height":900},"out":true,"focused":false}]}}
+{"op":"problem","text":"No room left for another window."}

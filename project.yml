@@ -1,0 +1,51 @@
+name: Porthole
+options:
+  deploymentTarget:
+    visionOS: "26.0"
+packages:
+  PortholeKit:
+    path: Kit
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "2"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: Porthole
+    INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+targets:
+  Porthole:
+    type: application
+    platform: visionOS
+    sources: [Vision]
+    dependencies:
+      - package: PortholeKit
+        product: PortholeKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cordrogue.porthole
+        TARGETED_DEVICE_FAMILY: "7"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Porthole connects to your computer to show its screen here.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Porthole uses the microphone when you dictate text or use the headset as your computer's microphone.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Porthole turns your speech into text to type on your computer.
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  PortholeUITests:
+    type: bundle.ui-testing
+    platform: visionOS
+    sources: [VisionTests]
+    dependencies:
+      - target: Porthole
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cordrogue.porthole.uitests
+schemes:
+  Porthole:
+    build:
+      targets:
+        Porthole: all
+        PortholeUITests: [test]
+    test:
+      targets: [PortholeUITests]

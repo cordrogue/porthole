@@ -1,0 +1,9 @@
+{"op":"screen","screen":{"fps":60,"height":2160,"room":1440,"scale":2,"takeOver":true,"width":3840}}
+{"op":"text","text":"héllo/🌍"}
+{"height":900,"op":"popout","width":1600,"window":"0x55d0"}
+{"height":901,"op":"resize","width":1601,"window":"0x55d0"}
+{"op":"popin","window":"0x55d0"}
+{"op":"focus","window":"0x55d0"}
+{"op":"close","window":"0x55d0"}
+{"on":true,"op":"microphone"}
+{"op":"log","text":"[vision] hello"}

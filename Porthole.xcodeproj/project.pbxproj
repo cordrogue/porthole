@@ -1,0 +1,484 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3E3EB6BD1D179B7AC8B65D72 /* PortholeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */; };
+		5A4C3BC2447099DD6FAC0158 /* Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1A51D21169A12B1892DA7E9 /* Journal.swift */; };
+		648B3A81850DD7EE838C2E89 /* Desktop.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF741583C6830BCEBB919C6F /* Desktop.swift */; };
+		7229A25CD4AC68D7E5AB07C4 /* VideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D38EF035D83AC16D477A7973 /* VideoView.swift */; };
+		AA63E1AF7C4C560ADE438372 /* AppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2C484A9B76A9BE33114D61 /* AppTests.swift */; };
+		C63239667F4FE4FDEF5A15CC /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89FDD532C0E0B0B28E403A8E /* Voice.swift */; };
+		C956DBE2BEA81FBA77DE52C4 /* PortholeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 192D5A64A54E7FB88509237F /* PortholeKit */; };
+		CB11C9EFE84B69577AF69CC7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */; };
+		EAD4104F5AD8CD6ACA37A058 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065EEB57B449B6F91A306FDB /* Session.swift */; };
+		FC1E9107DB9AC197EDDEF928 /* Computers.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC43F282533F5E33B5D0C6D /* Computers.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		494E38E78E0963E4BEE47135 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 577592CE665AF29D1B9744D4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4DC58861F0DF97BF0FF39CAB;
+			remoteInfo = Porthole;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		065EEB57B449B6F91A306FDB /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		1E2C484A9B76A9BE33114D61 /* AppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTests.swift; sourceTree = "<group>"; };
+		20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		89FDD532C0E0B0B28E403A8E /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		B20FC3BFF1E898233BB1F1B1 /* PortholeUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PortholeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD8FFC396F4A41626A6E3AE4 /* Kit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Kit; path = Kit; sourceTree = SOURCE_ROOT; };
+		D38EF035D83AC16D477A7973 /* VideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoView.swift; sourceTree = "<group>"; };
+		E1A51D21169A12B1892DA7E9 /* Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Journal.swift; sourceTree = "<group>"; };
+		ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortholeApp.swift; sourceTree = "<group>"; };
+		EE6569288DE2C735DC539E32 /* Porthole.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Porthole.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FDC43F282533F5E33B5D0C6D /* Computers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Computers.swift; sourceTree = "<group>"; };
+		FF741583C6830BCEBB919C6F /* Desktop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Desktop.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EE27736589765847EAA2C16 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C956DBE2BEA81FBA77DE52C4 /* PortholeKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		62E24E4918BE938C232EC716 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				EE6569288DE2C735DC539E32 /* Porthole.app */,
+				B20FC3BFF1E898233BB1F1B1 /* PortholeUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6513EAE3744ACF46366C3B35 = {
+			isa = PBXGroup;
+			children = (
+				9BA553FF8DA56363369A2CCA /* Packages */,
+				D96F71AC36157D1AE0654948 /* Vision */,
+				F8CF47A9A4FFD3439DA9924E /* VisionTests */,
+				62E24E4918BE938C232EC716 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9BA553FF8DA56363369A2CCA /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				BD8FFC396F4A41626A6E3AE4 /* Kit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		D96F71AC36157D1AE0654948 /* Vision */ = {
+			isa = PBXGroup;
+			children = (
+				20F30BBAE057BB9E5040ECA8 /* Assets.xcassets */,
+				FDC43F282533F5E33B5D0C6D /* Computers.swift */,
+				FF741583C6830BCEBB919C6F /* Desktop.swift */,
+				E1A51D21169A12B1892DA7E9 /* Journal.swift */,
+				ED0975F468ABEEBF4F66A5CB /* PortholeApp.swift */,
+				065EEB57B449B6F91A306FDB /* Session.swift */,
+				D38EF035D83AC16D477A7973 /* VideoView.swift */,
+				89FDD532C0E0B0B28E403A8E /* Voice.swift */,
+			);
+			path = Vision;
+			sourceTree = "<group>";
+		};
+		F8CF47A9A4FFD3439DA9924E /* VisionTests */ = {
+			isa = PBXGroup;
+			children = (
+				1E2C484A9B76A9BE33114D61 /* AppTests.swift */,
+			);
+			path = VisionTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4DC58861F0DF97BF0FF39CAB /* Porthole */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4325EF9A70FD6F6A45E57158 /* Build configuration list for PBXNativeTarget "Porthole" */;
+			buildPhases = (
+				36974E5EC96CE1BD73B11062 /* Sources */,
+				C49DC57F223F40B4DAA52D46 /* Resources */,
+				6EE27736589765847EAA2C16 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Porthole;
+			packageProductDependencies = (
+				192D5A64A54E7FB88509237F /* PortholeKit */,
+			);
+			productName = Porthole;
+			productReference = EE6569288DE2C735DC539E32 /* Porthole.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4F8F3F737DA7945C2C63B305 /* PortholeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0A13ABEE514BD16FAC3D77A /* Build configuration list for PBXNativeTarget "PortholeUITests" */;
+			buildPhases = (
+				8B6A539CAA5CFF5E751AB2C7 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7FDCCBA8D4FBEA18CFAFE07D /* PBXTargetDependency */,
+			);
+			name = PortholeUITests;
+			packageProductDependencies = (
+			);
+			productName = PortholeUITests;
+			productReference = B20FC3BFF1E898233BB1F1B1 /* PortholeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		577592CE665AF29D1B9744D4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4DC58861F0DF97BF0FF39CAB = {
+						ProvisioningStyle = Automatic;
+					};
+					4F8F3F737DA7945C2C63B305 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 4DC58861F0DF97BF0FF39CAB;
+					};
+				};
+			};
+			buildConfigurationList = A2E2C19FF51568DACDC07AB9 /* Build configuration list for PBXProject "Porthole" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6513EAE3744ACF46366C3B35;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4A58E847E3D31ACD019E589C /* XCLocalSwiftPackageReference "Kit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 62E24E4918BE938C232EC716 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4DC58861F0DF97BF0FF39CAB /* Porthole */,
+				4F8F3F737DA7945C2C63B305 /* PortholeUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C49DC57F223F40B4DAA52D46 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB11C9EFE84B69577AF69CC7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		36974E5EC96CE1BD73B11062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC1E9107DB9AC197EDDEF928 /* Computers.swift in Sources */,
+				648B3A81850DD7EE838C2E89 /* Desktop.swift in Sources */,
+				5A4C3BC2447099DD6FAC0158 /* Journal.swift in Sources */,
+				3E3EB6BD1D179B7AC8B65D72 /* PortholeApp.swift in Sources */,
+				EAD4104F5AD8CD6ACA37A058 /* Session.swift in Sources */,
+				7229A25CD4AC68D7E5AB07C4 /* VideoView.swift in Sources */,
+				C63239667F4FE4FDEF5A15CC /* Voice.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B6A539CAA5CFF5E751AB2C7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA63E1AF7C4C560ADE438372 /* AppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7FDCCBA8D4FBEA18CFAFE07D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4DC58861F0DF97BF0FF39CAB /* Porthole */;
+			targetProxy = 494E38E78E0963E4BEE47135 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06C7EAC2ACD88338637FA504 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Porthole connects to your computer to show its screen here.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use the headset as your computer's microphone.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Porthole turns your speech into text to type on your computer.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Release;
+		};
+		2B4364B03C08D82333BC8CC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Porthole;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		4029CFAC89DD6B10B068E9C2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Porthole connects to your computer to show its screen here.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Porthole uses the microphone when you dictate text or use the headset as your computer's microphone.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Porthole turns your speech into text to type on your computer.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+			};
+			name = Debug;
+		};
+		9A8DE3C119EE4C9168FF7C28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole.uitests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = Porthole;
+			};
+			name = Release;
+		};
+		BF44B5810542443FF8609364 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Porthole;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MARKETING_VERSION = 0.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = xros;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				XROS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		E6CCAEAE9F35D8A121294243 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cordrogue.porthole.uitests;
+				SDKROOT = xros;
+				TARGETED_DEVICE_FAMILY = 7;
+				TEST_TARGET_NAME = Porthole;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4325EF9A70FD6F6A45E57158 /* Build configuration list for PBXNativeTarget "Porthole" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4029CFAC89DD6B10B068E9C2 /* Debug */,
+				06C7EAC2ACD88338637FA504 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A0A13ABEE514BD16FAC3D77A /* Build configuration list for PBXNativeTarget "PortholeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E6CCAEAE9F35D8A121294243 /* Debug */,
+				9A8DE3C119EE4C9168FF7C28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A2E2C19FF51568DACDC07AB9 /* Build configuration list for PBXProject "Porthole" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF44B5810542443FF8609364 /* Debug */,
+				2B4364B03C08D82333BC8CC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4A58E847E3D31ACD019E589C /* XCLocalSwiftPackageReference "Kit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Kit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		192D5A64A54E7FB88509237F /* PortholeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PortholeKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 577592CE665AF29D1B9744D4 /* Project object */;
+}
