@@ -1,0 +1,18 @@
+Porthole website credits
+
+Photography
+The two photographs are used under the Unsplash License.
+https://unsplash.com/license
+
+forest.webp by Dmytro Yarish
+https://unsplash.com/photos/0aGprOPGDgU
+
+night.webp by Benjamin Voros
+https://unsplash.com/photos/phIFdC6lA4E
+
+Typography
+Manrope from Google Fonts, licensed under the SIL Open Font License 1.1.
+https://fonts.google.com/specimen/Manrope
+See manrope-license.txt for the full license.
+
+These assets retain their respective licenses, separate from the app’s GPL.

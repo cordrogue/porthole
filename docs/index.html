@@ -1,150 +1,181 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Give Linux windows their own place on Apple Vision Pro. Explore a free sample workspace or stream your own computer with Sunshine.">
-<title>Porthole — Linux on Apple Vision Pro</title>
-<style>
-*{box-sizing:border-box}
-:root{--paper:#f8f6ef;--ink:#102f38;--warm:#ffad76;--line:#17414b32;--muted:#48636a}
-body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--paper);color:var(--ink)}
-main,nav,footer{width:min(90%,1190px);margin:auto}
-a{color:inherit;text-underline-offset:4px}
-a:hover{color:#ab431b}
-nav,footer,.brand,.links,.actions,.mode,.cap{display:flex;align-items:center;gap:1.4rem}
-nav,footer,.cap{justify-content:space-between}
-nav{padding:24px 0;font-size:14px;font-weight:550}
-nav a,.actions a, .brand{text-decoration:none}
-.brand{font-size:23px;font-weight:700;letter-spacing:-1px;gap:9px}
-.brand svg{width:37px}
-header{padding:clamp(34px,5vw,72px) 0 36px;text-align:center}
-.eyebrow,.cap,.number,small{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
-.eyebrow{color:#406670}
-h1,h2,h3,p{margin:0}
-h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.056em;line-height:1.05;font-weight:400}
-h1{font-size:clamp(58px,8.2vw,113px);margin:16px auto 19px;text-wrap:balance}
-em{color:#b34822;font-weight:400}
-header p{max-width:590px;margin:auto;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
-.actions{justify-content:center;margin:27px auto 12px;gap:12px;flex-wrap:wrap}
-.actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 21px;border:1px solid var(--line);border-radius:30px;font-weight:600;letter-spacing:-.015em}
-.actions a:first-child{background:var(--ink);color:white}
-.actions svg{width:22px;height:22px}
-.actions a:hover{box-shadow:0 4px 12px #12313b22;transform:translateY(-1px)}
-small{font-size:10px;color:var(--muted)}
-figure{margin:0}
-.stage{container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.28;border-radius:26px;background:#163748}
-.land{width:100%;height:100%;position:absolute;inset:0}
-.desk,.pane{position:absolute;border:1px solid #ffffff74;box-shadow:0 1.5cqw 3cqw #061e2845,0 .2cqw .7cqw #061e2844;border-radius:1.25cqw;transition:transform .7s cubic-bezier(.22,.7,.3,1)}
-.desk{inset:10% 19% 15%;background:linear-gradient(135deg,#122d39dd,#264951ed);overflow:hidden;transform:scale(.81) translateY(-4%)}
-.bar{display:flex;align-items:center;justify-content:space-between;font:500 1cqw ui-monospace,monospace;letter-spacing:.04em;padding:1cqw 1.5cqw;color:#e6f7ef}
-.desk svg{width:100%;height:100%;position:absolute;top:0;z-index:-1}
-.pane{background:#0b222eed;color:#c9eae5;font:1.06cqw/1.65 ui-monospace,monospace;padding:1.3cqw 1.6cqw;top:24%;width:28%;height:46%}
-.pane b{display:block;margin-bottom:1.6cqw;font-weight:500;opacity:.83}
-.pane span{color:#ffb689}
-.pane i{color:#83dbcc;font-style:normal}
-.terminal{left:21%;transform:perspective(90cqw) translate(-54%,23%) rotateY(14deg) scale(1.16)}
-.notes{right:21%;transform:perspective(90cqw) translate(55%,-13%) rotateY(-14deg) scale(1.12);background:#fff9ebf5;color:#273d40}
-.notes strong{font:2.35cqw Georgia;letter-spacing:-.06em}
-.notes p{font:1.16cqw/1.6 system-ui;border-top:1px solid #c6cbc2;margin-top:1.2cqw;padding-top:.8cqw}
-.handle,.pane:after{content:"";position:absolute;bottom:-1.65cqw;left:40%;width:20%;height:.38cqw;background:#fff9;border-radius:1cqw}
-.handle{bottom:14%;left:46%;width:8%}
-.flat .handle,.flat .pane:after{opacity:0}
-.flat .desk,.flat .pane{transform:none}
-.cap{padding:16px 0;color:var(--muted);font-size:10px}
-.mode{gap:2px;background:#e5e9e4;border-radius:30px;padding:4px}
-button{cursor:pointer;color:var(--ink);padding:9px 16px;border:0;border-radius:22px;font:600 13px system-ui;background:transparent}
-button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #18353d22}
-section{padding:65px 0;border-top:1px solid var(--line);scroll-margin:10px}
-#setup{margin-top:42px}
-h2{font-size:clamp(40px,5vw,68px);text-wrap:balance}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw;margin-top:34px}
-.number{color:#a34324}
-h3{font-size:21px;letter-spacing:-.035em;margin:8px 0}
-article p,section>p{color:var(--muted);max-width:670px}
-section>p{margin-top:18px}
-#plans{background:#10323c;color:var(--paper);padding:5%;border-radius:26px}
-#plans p{color:#c5d9da}#plans .number{color:var(--warm)}
-#plans h3{font:46px Georgia;letter-spacing:-.04em}
-#plans h3 span{font:16px system-ui;letter-spacing:0}
-details:target{background:#f4e6d8;padding-inline:16px;border-radius:12px}details{border-bottom:1px solid var(--line);padding:17px 0}
-details p{max-width:770px;color:var(--muted);margin:12px 0}
-summary{cursor:pointer;font-weight:600;font-size:18px}
-footer{padding:28px 0 45px;font-size:14px;flex-wrap:wrap}
-@media(max-width:710px){
-nav{padding:15px 0}.links{gap:14px}.links a:first-child{display:none}.brand{font-size:20px}.brand svg{width:30px}
-header{padding-top:32px}.grid{grid-template-columns:1fr;gap:28px}.actions{gap:8px}.actions a{font-size:14px;padding:12px 14px}
-.stage{aspect-ratio:1.48;border-radius:18px}.pane{height:20cqw;top:36%}.desk{inset:16% 12% 28%}.notes{transform:translate(45%,-30%) scale(1.34)}.terminal{transform:translate(-43%,45%) scale(1.36)}.flat .pane{transform:scale(1.14)}.handle{bottom:27%}
-.cap{flex-direction:column;gap:13px}.mode{order:-1}#setup{margin-top:18px}section{padding:42px 0}#plans{padding:32px 24px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Bring your Linux desktop and individual Hyprland windows to Apple Vision Pro. Explore Porthole’s free demo, setup guide and pricing.">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Porthole — Linux on Apple Vision Pro</title>
+  <link rel="icon" href="assets/porthole.svg">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="motion.js"></script>
 </head>
-<body>
-<nav aria-label="Main"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#113541"/><circle cx="20" cy="20" r="14" fill="#ffa074"/><path fill="#113541" d="M5 17h30v3H5zM21 5h3v14h-3zM14 19h3v16h-3z"/></svg>Porthole</a>
-<div class="links"><a href="#setup">Set up</a><a href="#plans">Pricing</a><a href="https://github.com/cordrogue/porthole">GitHub ↗</a></div></nav>
-<main id="top">
-<header><div class="eyebrow">For Apple Vision Pro</div>
-<h1>Linux, <em>in your space.</em></h1>
-<p>Keep your editor in front of you and your terminal off to the side. Give each Linux window its own place in the room.</p>
-<div class="actions">
-<a href="#release"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 11Q2 5 12 5T22 11Q22 22 15 17Q12 14 9 17Q2 22 2 11Z"/></svg>App Store ↓</a>
-<a href="https://github.com/SunshineStream/Sunshine/releases/latest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Get Sunshine</a>
-</div><small>App Store release pending · Free demo</small></header>
-<figure>
-<div class="stage" aria-hidden="true">
-<svg class="land" viewBox="0 0 1200 530" preserveAspectRatio="xMidYMid slice">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#88babc"/><stop offset=".43" stop-color="#f6ceaa"/><stop offset=".64" stop-color="#ff9967"/><stop offset="1" stop-color="#508387"/></linearGradient>
-<linearGradient id="water" x2="0" y2="1"><stop stop-color="#ffcca1"/><stop offset="1" stop-color="#347380"/></linearGradient>
-<filter id="grain"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
-<path id="pine" d="M0 0l-8 28 5-2-10 22 6-2-10 23 7-3-11 26 19-4v12h4V88l19 4-11-26 7 3L7 46l6 2-10-22 5 2Z"/>
-<g id="grove"><use href="#pine"/><use href="#pine" transform="translate(21 14) scale(.89)"/><use href="#pine" transform="translate(43 -22) scale(1.3)"/><use href="#pine" transform="translate(62 16) scale(.95)"/><use href="#pine" transform="translate(88 -9) scale(1.18)"/></g>
-</defs>
-<path fill="url(#sky)" d="M0 0h1200v530H0z"/><circle cx="974" cy="120" r="70" fill="#fff5cc"/>
-<path fill="#ffe7c9" opacity=".6" d="m0 85 86 4 38-7 56 7 110 5L0 99zm764 70 95-5 54-9 74 8 116 3-181 7z"/>
-<path fill="#ba7972" d="M0 200 84 127 182 210 237 191 370 285 790 270 885 235 939 257 1057 176 1090 190 1200 102V420H0Z"/>
-<path fill="#716575" d="m0 190 112 38 45 35 66-10 107 57 240 55 310-79 166-45 105-67 49-12v230H0Z"/>
-<path fill="#345663" d="M0 216 55 266 156 280 244 325 370 373 813 377 886 327 1004 306 1135 247 1200 241V395H0Z"/>
-<path fill="url(#water)" d="M0 380h1200v150H0z"/>
-<path stroke="#ffe4c9" stroke-width="3" opacity=".7" d="M747 394h218m-130 9h149m-160 11h31m14 0h170m-239 22h150m-28 21h48m-393-52h94m-170 65h350m-500 44h367"/>
-<g fill="#174450"><path d="M0 278 118 357 305 405 443 433 0 431zm1200 30-320 105 320 15Z"/><use href="#grove" transform="translate(32 263)"/><use href="#grove" transform="translate(133 327) scale(.7)"/><use href="#grove" transform="translate(204 365) scale(.42)"/><use href="#grove" transform="translate(1081 282) scale(1.15)"/><use href="#grove" transform="translate(1014 344) scale(.56)"/></g>
-<g fill="#0d303b"><path d="M0 405 233 452 466 530H0zm1200-10-330 121-110 14h440z"/>
-<use href="#grove" transform="translate(8 135) scale(3.5)"/><use href="#grove" transform="translate(98 328) scale(1.5)"/><use href="#grove" transform="translate(245 410) scale(1.05)"/><use href="#grove" transform="translate(1102 160) scale(3.2)"/><use href="#grove" transform="translate(977 354) scale(1.5)"/><use href="#grove" transform="translate(890 446) scale(.8)"/></g>
-<path filter="url(#grain)" opacity=".12" d="M0 0h1200v530H0z"/>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="visor" viewBox="0 0 26 24"><path d="M1.5 12C1.5 6 6 5 13 5s11.5 1 11.5 7c0 4-1.8 7-5.2 7S15 16 13 16s-3.6 3-6.3 3S1.5 16 1.5 12Z"/><path d="M5 10q1-2 5-2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3q0 2 2 2h12q2 0 2-2v-3"/></symbol>
+  <symbol id="folder" viewBox="0 0 48 40"><defs>
+    <linearGradient id="face" x2="0" y2="1"><stop stop-color="#bad1e2"/><stop offset=".15" stop-color="#a8bfd2"/><stop offset="1" stop-color="#7f99b0"/></linearGradient>
+  </defs><path d="M2 6a4 4 0 0 1 4-4h12l5 5h19a4 4 0 0 1 4 4v21H2Z" fill="#758ea5"/><path d="M5 11h38v18H5Z" fill="white"/><rect x="2" y="12" width="44" height="25" rx="3.5" fill="url(#face)"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11M5 9v12h5v-7h4v7h5V9"/></symbol>
+  <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.4"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="12" rx="2"/><path d="M20 9h.5Q22 9 22 11v8q0 2-2 2H9q-2 0-2-2v-1"/></symbol>
+  <symbol id="display" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 21h8"/></symbol>
 </svg>
-<div class="desk"><div class="bar"><span>●　01　02　03</span><span>Fri　10:24</span><span>▮▮▮　86%</span></div>
-<svg viewBox="0 0 700 340" preserveAspectRatio="none"><path fill="#3b7980" d="M0 240Q160 80 350 214T700 106V340H0Z"/><path fill="#5fa4a0" d="M0 260Q200 265 350 158T700 243V340H0Z"/><path fill="#edac80" d="M0 169Q200 338 405 204T700 267V340H0Z"/><path fill="#173a49" d="M0 216Q170 158 365 252T700 192V340H0Z"/></svg></div>
-<div class="handle"></div>
-<div class="pane terminal"><b>◉　Terminal　 ~/studio</b><i>❯</i> git status<br>On branch <span>main</span><br>Working tree clean<br><br><i>❯</i> make test<br><i>✓</i> All tests passed<br><i>❯</i> ▍</div>
-<div class="pane notes"><b>◉　Notes　 /　 Fieldwork</b><strong>At the lake</strong><p>☑　Scout the shoreline<br>☑　Pack the camera<br>☐　Catch the last light</p></div>
-</div>
-<figcaption class="cap"><span>Illustration · Try both layouts</span><div class="mode" role="group" aria-label="Workspace layout"><button aria-pressed="false">One desktop</button><button aria-pressed="true">Spatial windows</button></div></figcaption>
-</figure>
-<section id="setup"><h2>From your desk to your room.</h2>
-<div class="grid"><article><div class="number">01 / Computer</div><h3>Start Sunshine</h3><p>Install <a href="https://github.com/SunshineStream/Sunshine/releases/latest">Sunshine</a> on the computer you want to stream. On Omarchy with Hyprland, add the <a href="https://github.com/cordrogue/porthole#linux-setup">Porthole helper</a> for separate windows.</p></article>
-<article><div class="number">02 / Headset</div><h3>Pair with a PIN</h3><p>Choose Add Computer in Porthole. Enter its network address or Tailscale name, then confirm the PIN on your computer.</p></article>
-<article><div class="number">03 / Workspace</div><h3>Pick a window</h3><p>With the helper connected, open Windows and choose Pop Out. Move the window anywhere. Resizing it also resizes the app on Linux.</p></article></div></section>
-<section id="plans"><h2>Try your own setup.</h2><p>Explore a sample workspace without pairing, or connect to your computer for an hour at a time. No payment required to try either.</p>
-<div class="grid"><article><div class="number">Demo</div><h3>Free</h3><p>Sample workspace and one-hour sessions.</p></article><article><div class="number">Annual</div><h3>$19 <span>/ year</span></h3><p>Unlimited session length. Renews yearly until canceled.</p></article><article><div class="number">Lifetime</div><h3>$49 <span>once</span></h3><p>Unlimited session length with a single purchase.</p></article></div>
-<p>Planned US pricing in USD. Purchases will be handled by the App Store.</p></section>
-<section id="support"><h2>Before you connect</h2>
-<details id="release" open><summary>When can I download Porthole?</summary><p>The Vision Pro app is in testing. The <a href="https://apps.apple.com/app/id6852110178">Apple App Store listing</a> will open after release. Until then, you can <a href="#setup">prepare your computer</a> or <a href="https://github.com/cordrogue/porthole#build-and-test">build from source</a>.</p></details>
-<details open><summary>Which desktops work?</summary><p>Omarchy Linux with Hyprland is the primary setup. Standard Sunshine has a desktop-only connection path. Broader Linux, Windows and Mac compatibility are on the <a href="https://github.com/cordrogue/porthole/blob/main/ROADMAP.md">roadmap</a>. Confirm your setup with the demo before purchasing.</p></details>
-<details><summary>Where do my apps run?</summary><p>Everything runs on your computer. Porthole sends your input back to it and displays the resulting video on Apple Vision Pro. Keep your computer awake and connected.</p></details>
-<details><summary>How do I get help?</summary><p>Read the <a href="https://github.com/cordrogue/porthole#linux-setup">setup guide</a> or <a href="https://github.com/cordrogue/porthole/issues">open an issue</a>. Remove personal information first. Never post PINs, addresses, logs or screenshots of private work.</p></details>
-</section>
+<main>
+  <div class="vista">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/porthole.svg" width="34" height="34" alt="">Porthole</a>
+      <div class="links">
+        <a href="#setup">Setup</a>
+        <a href="#plans">Pricing</a>
+        <a href="#support">FAQ</a>
+        <a class="github" href="https://github.com/cordrogue/porthole">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
+    <header class="intro">
+      <h1>Linux, <span>in your space.</span></h1>
+      <p>Bring your Linux desktop to Apple Vision Pro. Give each window a place of its own with Hyprland.</p>
+      <div class="actions">
+        <a class="primary" href="#release"><svg aria-hidden="true"><use href="#visor"/></svg>App Store preview</a>
+        <a href="https://github.com/SunshineStream/Sunshine/releases/latest"><svg aria-hidden="true"><use href="#download"/></svg>Download Sunshine</a>
+      </div>
+    </header>
+    <section class="showcase" aria-label="Interactive workspace illustration">
+      <div class="pin">
+        <div class="workspace" aria-hidden="true">
+          <div class="desktop panel">
+            <div class="wallpaper"></div>
+            <div class="status">
+              <div class="spaces"><svg viewBox="0 0 24 24"><path d="m12 2 10 19-10-6-10 6Z" fill="currentColor" stroke="none"/></svg> <b>1</b> 2　3　4　5</div>
+              <div>Wed 10:24</div>
+              <div class="system">
+                <svg viewBox="0 0 24 24"><path d="M2 8Q12 0 22 8M5 12q7-6 14 0M9 16q3-3 6 0M12 19v.5" stroke-width="2.4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M5 9h10v6H5z" fill="currentColor" stroke="none"/><path d="M23 11v2"/></svg>
+              </div>
+            </div>
+            <div class="desktop-clock">10<span>:</span>24</div>
+          </div>
+          <div class="files panel">
+            <div class="pane-heading"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>Home<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></div>
+            <div class="file-body">
+              <div class="sidebar">
+                <span><svg><use href="#clock"/></svg>Recent</span>
+                <span class="selected"><svg><use href="#home"/></svg>Home</span>
+                <span><svg><use href="#download"/></svg>Downloads</span>
+                <span><svg><use href="#photo"/></svg>Pictures</span>
+                <span><svg><use href="#code"/></svg>Projects</span>
+              </div>
+              <div class="folders">
+                <div><svg><use href="#folder"/></svg>Desktop</div>
+                <div><svg><use href="#folder"/></svg>Documents</div>
+                <div><svg><use href="#folder"/></svg>Downloads</div>
+                <div><svg><use href="#folder"/></svg>Music</div>
+                <div><svg><use href="#folder"/></svg>Pictures</div>
+                <div><svg><use href="#folder"/></svg>Projects</div>
+              </div>
+            </div>
+          </div>
+          <div class="terminal panel">
+            <div class="pane-heading"><span>＋</span>Terminal<span>•••</span></div>
+            <div class="shell">
+              <div><strong>~ ❯</strong> fastfetch</div>
+              <div class="fetch">
+                <svg viewBox="0 0 100 105">
+                  <path fill="currentColor" stroke="none" d="M50 2c-4 10-8 18-13 27l14 10-17-6C22 56 11 77 2 101c14-9 25-15 36-18-3-13 2-26 12-26s15 13 12 26c11 3 22 9 36 18L79 62l-12-6 10 2C66 39 57 21 50 2Z"/>
+                </svg>
+                <div><strong>studio@omarchy</strong><br>──────────────<br><b>OS</b>　 Arch Linux<br><b>WM</b>　 Hyprland<br><b>Term</b> Alacritty<br><b>Shell</b> zsh<div class="swatches"></div></div>
+              </div>
+              <div><strong>~ ❯</strong> ▍</div>
+            </div>
+          </div>
+        </div>
+        <div class="mode" role="group" aria-label="Preview a window layout">
+          <button type="button" data-layout="spatial" aria-pressed="true"><svg aria-hidden="true"><use href="#layers"/></svg>Spatial windows</button>
+          <button type="button" data-layout="desktop" aria-pressed="false"><svg aria-hidden="true"><use href="#display"/></svg>One desktop</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="chapter wrap" id="setup">
+    <div class="chapter-title">
+      <h2>From your desk <br>to your room.</h2>
+      <p>Start with your own computer, or try the sample workspace on Vision Pro without pairing.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Prepare your Linux computer</h3>
+        <p>Install <a href="https://github.com/SunshineStream/Sunshine/releases/latest">Sunshine</a> to stream your desktop. For separate windows on Omarchy with Hyprland, install the <a href="https://github.com/cordrogue/porthole#linux-setup">Porthole helper</a> too.</p>
+      </li>
+      <li>
+        <h3>Pair your headset</h3>
+        <p>Open Add Computer in Porthole and enter your computer’s local address or Tailscale name. Confirm the PIN on your computer.</p>
+      </li>
+      <li>
+        <h3>Arrange your windows</h3>
+        <p>With the helper connected, choose Windows, then Pop Out. Put a terminal beside your editor. Resizing a window in your room resizes the app on Linux.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="plans" id="plans">
+    <div class="chapter wrap">
+      <div class="chapter-title">
+        <h2>Start with <br>a free hour.</h2>
+        <p>Connect as often as you like. Upgrade when you want to work without a time limit.</p>
+      </div>
+      <div>
+        <dl>
+          <div><dt>Free demo</dt><dd>$0</dd><dd>One hour per session and an unlimited sample workspace.</dd></div>
+          <div><dt>Annual</dt><dd>$19 <span>/ year</span></dd><dd>Unlimited sessions. Renews yearly until canceled.</dd></div>
+          <div><dt>Lifetime</dt><dd>$49 <span>once</span></dd><dd>Unlimited sessions with a single purchase.</dd></div>
+        </dl>
+        <p class="fine">Planned US prices in USD. Purchases will go through the App Store.</p>
+      </div>
+    </div>
+  </section>
+  <section class="chapter wrap" id="support">
+    <div class="chapter-title"><h2>Questions?</h2><p>Read the <a href="https://github.com/cordrogue/porthole#linux-setup">setup guide</a> or <a href="https://github.com/cordrogue/porthole/issues">ask on GitHub</a>. Issues are public, so leave out PINs, logs and personal details.</p></div>
+    <div class="answers">
+      <details id="release" open>
+        <summary>When can I get Porthole?</summary>
+        <p>Porthole is in testing. The <a href="https://apps.apple.com/app/id6852110178">Apple Vision Pro listing</a> will open after release. In the meantime, you can <a href="#setup">prepare your computer</a> or <a href="https://github.com/cordrogue/porthole#build-and-test">build from source</a>.</p>
+      </details>
+      <details>
+        <summary>Which desktops work?</summary>
+        <p>Omarchy Linux with Hyprland is our primary setup. Standard Sunshine offers a single desktop. We plan to test more Linux desktops, Windows and macOS. See the <a href="https://github.com/cordrogue/porthole/blob/main/ROADMAP.md">compatibility roadmap</a>.</p>
+      </details>
+      <details>
+        <summary>Where do my apps run?</summary>
+        <p>Your apps and files stay on your computer. Porthole displays the stream and sends your input back. Keep your computer awake and connected while you work.</p>
+      </details>
+      <details>
+        <summary>Is Porthole open source?</summary>
+        <p>Yes. The Apple app and Linux helper are available under <a href="https://github.com/cordrogue/porthole/blob/main/LICENSE">GPLv3 with the App Store exception</a>. You can <a href="https://github.com/cordrogue/porthole/tags">download the source for each published build</a>.</p>
+      </details>
+    </div>
+  </section>
 </main>
-<footer><span>© 2026 Porthole contributors</span><a href="privacy.html">Privacy</a><a href="https://github.com/cordrogue/porthole">Source code</a><a href="https://github.com/cordrogue/porthole/blob/main/LICENSE">GPLv3</a></footer>
+<footer class="wrap">
+  <a class="brand" href="#top"><img src="assets/porthole.svg" width="30" height="30" alt="">Porthole</a>
+  <span>© 2026 Porthole contributors</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="https://github.com/cordrogue/porthole">Source code</a>
+  <a href="assets/credits.txt">Credits</a>
+</footer>
 <script>
-document.querySelector('a[href="#release"]').addEventListener('click',()=>{
-  document.getElementById('release').open=true;
-});
-const layouts=document.querySelectorAll('.mode button');
-layouts.forEach((button,i)=>button.onclick=()=>{
-  document.querySelector('.stage').classList.toggle('flat',i===0);
-  layouts.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-});
+  function showRelease() {
+    if (location.hash === '#release') document.querySelector('#release').open = true;
+  }
+  showRelease();
+  addEventListener('hashchange', showRelease);
+  document.querySelector('a[href="#release"]').addEventListener('click', () => {
+    document.querySelector('#release').open = true;
+  });
 </script>
 </body>
 </html>
