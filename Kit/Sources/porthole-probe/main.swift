@@ -26,7 +26,7 @@ struct Saved: Codable {
     static let file = FileManager.default.homeDirectoryForCurrentUser.appending(path: ".porthole-probe.json")
     static func load() throws -> Saved {
         if let data = try? Data(contentsOf: file) { return try JSONDecoder().decode(Saved.self, from: data) }
-        return Saved(identity: try Identity(name: "Porthole probe"))
+        return Saved(identity: try Identity(name: "Teleris probe"))
     }
     func save() throws {
         try JSONEncoder().encode(self).write(to: Self.file, options: .atomic)

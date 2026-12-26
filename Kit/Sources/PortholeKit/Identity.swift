@@ -10,7 +10,7 @@ public struct Identity: Codable, Sendable, Equatable {
 
     public enum Failure: Error { case keychain(OSStatus), crypto(String) }
 
-    public init(name: String = "Porthole") throws {
+    public init(name: String = "Teleris") throws {
         var error: Unmanaged<CFError>?
         let attributes: [CFString: Any] = [kSecAttrKeyType: kSecAttrKeyTypeRSA, kSecAttrKeySizeInBits: 2048]
         guard let secret = SecKeyCreateRandomKey(attributes as CFDictionary, &error),

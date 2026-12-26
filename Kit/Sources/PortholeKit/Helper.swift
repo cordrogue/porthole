@@ -143,7 +143,7 @@ public enum HelperWire {
     }
 }
 
-/// The control link to the Porthole helper: window layout, text and microphone.
+/// The control link to the Teleris helper: window layout, text and microphone.
 /// Video and pointer input don't pass through here.
 public actor HelperLink {
     private let connection: NWConnection
@@ -151,7 +151,7 @@ public actor HelperLink {
     private let feed: AsyncThrowingStream<HelperEvent, Error>.Continuation
 
     public init(host: Host, identity: Identity) throws {
-        guard let port = host.helperPort, let certificate = host.certificate else { throw LinkError.failed("This computer has no Porthole helper.") }
+        guard let port = host.helperPort, let certificate = host.certificate else { throw LinkError.failed("This computer has no Teleris helper.") }
         let tcp = NWProtocolTCP.Options()
         tcp.noDelay = true
         tcp.enableKeepalive = true

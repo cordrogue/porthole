@@ -24,7 +24,7 @@ public struct Pairing: Sendable {
     }
 
     private func step(_ arguments: [(String, String)], timeout: Double = 8) async throws -> [String: String] {
-        let reply = try await client.request("pair", [("devicename", "Porthole"), ("updateState", "1")] + arguments, timeout: timeout).checked()
+        let reply = try await client.request("pair", [("devicename", "Teleris"), ("updateState", "1")] + arguments, timeout: timeout).checked()
         guard reply.values["paired"] == "1" else { throw LinkError.failed("The computer turned down the pairing request.") }
         return reply.values
     }
@@ -66,7 +66,7 @@ public struct Pairing: Sendable {
         host.certificate = theirs
         host.name = info.name.isEmpty ? host.name : info.name
         let last = try await HostClient(host: host, identity: identity)
-            .request("pair", [("devicename", "Porthole"), ("updateState", "1"), ("phrase", "pairchallenge")], secure: info.httpsPort).checked()
+            .request("pair", [("devicename", "Teleris"), ("updateState", "1"), ("phrase", "pairchallenge")], secure: info.httpsPort).checked()
         guard last.values["paired"] == "1" else { throw LinkError.failed("The computer didn't finish pairing.") }
         return host
     }

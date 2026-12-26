@@ -18,9 +18,17 @@ struct Computers: View {
                     }
                 } else if session.computers.isEmpty {
                     ContentUnavailableView {
-                        Label("No Computers", systemImage: "display")
+                        Label {
+                            Text("No Computers")
+                        } icon: {
+                            Image("Iris")
+                                .renderingMode(.original)
+                                .resizable()
+                                .frame(width: 76, height: 76)
+                                .accessibilityHidden(true)
+                        }
                     } description: {
-                        Text("Add a computer running Sunshine. For separate windows, use the Porthole helper on Hyprland.")
+                        Text("Add a computer running Sunshine. For separate windows, use the Teleris helper on Hyprland.")
                     } actions: {
                         Button("Add Computer") { sheet = .add }
                     }
@@ -34,7 +42,7 @@ struct Computers: View {
                     }
                 }
             }
-            .navigationTitle("Porthole")
+            .navigationTitle("Teleris")
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button("Add Computer", systemImage: "plus") { sheet = .add }
@@ -79,7 +87,7 @@ struct Computers: View {
         return Button { session.connect(computer) } label: {
             Label {
                 Text(host.name)
-                Text(host.helperPort == nil ? "\(host.address), without the Porthole helper" : host.address).font(.caption).foregroundStyle(.secondary)
+                Text(host.helperPort == nil ? "\(host.address), without the Teleris helper" : host.address).font(.caption).foregroundStyle(.secondary)
             } icon: { Image(systemName: "display") }
         }
         .swipeActions { Button("Remove", role: .destructive) { session.remove(computer) } }
@@ -161,7 +169,7 @@ private struct Settings: View {
                     Toggle("Separate windows", isOn: $session.preferences.separateWindows)
                     Toggle("Turn off the computer's own screens", isOn: $session.preferences.takeOver)
                 } header: {
-                    Text("With the Porthole helper")
+                    Text("With the Teleris helper")
                 } footer: {
                     Text("Separate windows adds hidden space to the video. Turning off the computer's screens moves everything on them here, and it all goes back when you disconnect.")
                 }

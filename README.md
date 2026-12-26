@@ -1,4 +1,4 @@
-# Porthole
+# Teleris
 
 Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your editor and resize the real window by resizing its spatial counterpart. The same project builds for iPhone.
 
@@ -17,7 +17,7 @@ Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your edit
 ```text
 Vision Pro or iPhone                                Linux computer
 ┌───────────────────────────┐                      ┌──────────────────────────────────┐
-│ App/     the app          │   video, sound       │ Sunshine  (Porthole's own copy)  │
+│ App/     the app          │   video, sound       │ Sunshine  (Teleris's own copy)   │
 │   windows, hands, voice   │ ◀─────────────────── │   captures and encodes           │
 │                           │   pointer, keys      │                                  │
 │ Kit/     the connection   │ ───────────────────▶ │                                  │
@@ -42,6 +42,8 @@ Vision Pro or iPhone                                Linux computer
 Settings stay on each device, because the right size and speed differ.
 
 ## Linux setup
+
+Teleris was previously called Porthole. The Linux command and service remain `porthole` so existing installations keep working.
 
 Install [Sunshine](https://github.com/SunshineStream/Sunshine/releases/latest) and `wtype` on your Hyprland host. On Omarchy, `omarchy install service sunshine` adds Sunshine, and `wtype` is already there.
 
@@ -86,7 +88,7 @@ A connected keyboard, trackpad or mouse works on both.
 
 ## Privacy and support
 
-Pair only with trusted computers. Porthole checks paired certificates and requests media encryption on all routes. Keep hosts on a trusted network or VPN. Review the [privacy policy](docs/privacy.html) before sharing diagnostics. For public issues use synthetic examples without names, addresses, pairing codes, logs or personal screenshots.
+Pair only with trusted computers. Teleris checks paired certificates and requests media encryption on all routes. Keep hosts on a trusted network or VPN. Review the [privacy policy](docs/privacy.html) before sharing diagnostics. For public issues use synthetic examples without names, addresses, pairing codes, logs or personal screenshots.
 
 ## Build and test
 
@@ -119,6 +121,6 @@ To run the whole app against one, set `TEST_RUNNER_PORTHOLE_HOST` to its address
 
 ## License and release source
 
-Copyright 2026 Porthole contributors. You may modify and redistribute Porthole under [GNU GPL version 3 with the App Store Distribution Exception](LICENSE). No warranty is provided to the extent permitted by law. The exception permits app store distribution with a separate unrestricted GPL source channel. See [notices and dependency revisions](NOTICE.txt). Sunshine and Tailscale are separate installations.
+Copyright 2026 Teleris contributors. You may modify and redistribute Teleris under [GNU GPL version 3 with the App Store Distribution Exception](LICENSE). No warranty is provided to the extent permitted by law. The exception permits app store distribution with a separate unrestricted GPL source channel. See [notices and dependency revisions](NOTICE.txt). Sunshine and Tailscale are separate installations.
 
 Find the build number in Settings → Source, licenses and privacy. Download the corresponding [source tag](https://github.com/cordrogue/porthole/tags) or check out `build-N` with Git. Historical snapshots [build 2](https://github.com/cordrogue/porthole/tree/build-2) and [build 3](https://github.com/cordrogue/porthole/tree/build-3) omit local signing settings and private metadata. The license and source remain available independently of any purchase.

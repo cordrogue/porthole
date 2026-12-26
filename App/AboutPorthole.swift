@@ -5,13 +5,13 @@ struct AboutPorthole: View {
 
     var body: some View {
         List {
-            Section("Porthole · Build \(build)") {
+            Section("Teleris · Build \(build)") {
                 Link("Privacy policy", destination: URL(string: "https://cordrogue.github.io/porthole/privacy.html")!)
                 Link("Source for build \(build)", destination: URL(string: "https://github.com/cordrogue/porthole/tree/build-\(build)")!)
                 Link("Project and support", destination: URL(string: "https://github.com/cordrogue/porthole")!)
             }
             Section {
-                Text("© 2026 Porthole contributors. You may modify and redistribute this software under GPL version 3 with the App Store exception. It comes without warranty to the extent permitted by law.")
+                Text("© 2026 Teleris contributors. You may modify and redistribute this software under GPL version 3 with the App Store exception. It comes without warranty to the extent permitted by law.")
                 NavigationLink("GNU GPL and App Store exception") {
                     LicenseText(file: "LICENSE").navigationTitle("License")
                 }
@@ -20,7 +20,7 @@ struct AboutPorthole: View {
                 }
             }
         }
-        .navigationTitle("About Porthole")
+        .navigationTitle("About Teleris")
     }
 }
 

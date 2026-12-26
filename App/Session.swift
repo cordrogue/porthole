@@ -227,7 +227,7 @@ final class Session {
         let client = HostClient(host: host, identity: computer.identity)
         if !isSample {
             let before = try await client.info()
-            guard before.paired else { throw LinkError.failed("\(host.name) no longer recognizes Porthole. Remove it and pair again.") }
+            guard before.paired else { throw LinkError.failed("\(host.name) no longer recognizes Teleris. Remove it and pair again.") }
         }
         try Task.checkCancellation()
         // The desktop's place is known as soon as it has been laid out, a moment after connecting begins.
@@ -305,7 +305,7 @@ final class Session {
         case .stage(let name): journal.note("stage \(name)")
         case .started:
             let app = Bundle.main.infoDictionary
-            journal.note("streaming, Porthole \(app?["CFBundleShortVersionString"] ?? "") (\(app?["CFBundleVersion"] ?? ""))")
+            journal.note("streaming, Teleris \(app?["CFBundleShortVersionString"] ?? "") (\(app?["CFBundleVersion"] ?? ""))")
             phase = .live
             limit.started()
             if isSample {

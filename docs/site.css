@@ -49,7 +49,7 @@ nav, .brand, .links, .links a, .actions, .actions a, .mode, .mode button, footer
 nav, .brand, .links, .actions, .mode { line-height: 1.2 }
 nav a, footer a, .actions a { text-decoration: none }
 nav { justify-content: space-between; height: clamp(70px, 9.5svh, 108px) }
-.brand { gap: 10px; font-weight: 750; font-size: 25px; letter-spacing: -.06em }
+.brand { gap: 8px; width: fit-content }
 .links { gap: clamp(20px, 3vw, 48px); font-size: 15px; font-weight: 640 }
 .links a { padding-block: 10px; gap: 6px }
 .links a:hover, footer a:hover { text-decoration: underline }
@@ -256,7 +256,7 @@ details p { padding: 0 32px 24px 0; margin: -6px 0 0 }
 .answers { margin-top: -20px }
 #release:target summary { text-decoration: underline; text-underline-offset: .2em }
 footer { padding-block: 30px; border-top: 1px solid var(--line); gap: 28px; font-size: 14px; font-weight: 600 }
-footer .brand { font-size: 21px }
+footer .wordmark { width: 80px; height: auto }
 footer span { color: var(--ash); font-size: 13px; font-weight: 500; margin-right: auto }
 @media (max-width: 850px) {
   :root { --stage: 95vw }
@@ -272,8 +272,9 @@ footer span { color: var(--ash); font-size: 13px; font-weight: 500; margin-right
 @media (max-width: 640px) {
   :root { --stage: 96vw; --edge: 6vw }
   nav { height: 74px }
-  .brand { font-size: 21px; gap: 7px }
-  .brand img { width: 28px; height: 28px }
+  .brand { gap: 6px }
+  .brand img:first-child { width: 28px; height: 28px }
+  .brand .wordmark { width: 73px; height: auto }
   .links { gap: 17px; font-size: 13px }
   .links a.github { display: none }
   .intro { padding: 39px 12px 0 }

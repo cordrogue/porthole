@@ -12,9 +12,9 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
     GENERATE_INFOPLIST_FILE: YES
-    INFOPLIST_KEY_CFBundleDisplayName: Porthole
+    INFOPLIST_KEY_CFBundleDisplayName: Teleris
     INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
 targets:
   # One app for both devices, so a change reaches both or neither.
@@ -40,9 +40,9 @@ targets:
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Porthole connects to your computer to show its screen here.
-        INFOPLIST_KEY_NSMicrophoneUsageDescription: Porthole uses the microphone when you dictate text or use this device as your computer's microphone.
-        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Porthole turns your speech into text to type on your computer.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Teleris connects to your computer to show its screen here.
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Teleris uses the microphone when you dictate text or use this device as your computer's microphone.
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: Teleris turns your speech into text to type on your computer.
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]": YES
         "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]": YES
         "INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]": UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight

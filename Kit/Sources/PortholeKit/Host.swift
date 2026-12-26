@@ -26,7 +26,7 @@ public struct Host: Codable, Hashable, Sendable, Identifiable {
     public var certificate: Data?
     public var id: String { "\(address):\(port)" }
 
-    /// The Porthole helper runs its own host here, beside any Sunshine already on the machine.
+    /// The Teleris helper runs its own host here, beside any Sunshine already on the machine.
     public static let portholePort: UInt16 = 46989
     public static let sunshinePort: UInt16 = 47989
     /// The helper's own link sits next to its host's port.

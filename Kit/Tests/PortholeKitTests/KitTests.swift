@@ -8,7 +8,7 @@ import Testing
 @Test func makesACertificateOthersCanRead() throws {
     let identity = try Identity()
     let certificate = try #require(SecCertificateCreateWithData(nil, identity.certificate as CFData))
-    #expect(SecCertificateCopySubjectSummary(certificate) as String? == "Porthole")
+    #expect(SecCertificateCopySubjectSummary(certificate) as String? == "Teleris")
     let open = try #require(SecCertificateCopyKey(certificate))
     let message = Data("hello".utf8)
     #expect(SecKeyVerifySignature(open, .rsaSignatureMessagePKCS1v15SHA256, message as CFData, try identity.sign(message) as CFData, nil))

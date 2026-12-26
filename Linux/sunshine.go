@@ -22,7 +22,7 @@ import (
 	"time"
 )
 
-// Porthole runs its own copy of Sunshine, with its own settings, pairings and ports, so a Sunshine
+// Teleris runs its own copy of Sunshine, with its own settings, pairings and ports, so a Sunshine
 // already set up for games keeps working. Sunshine derives its other ports from this one.
 const (
 	basePort   = 46989
@@ -139,7 +139,7 @@ func readCertificate(path string) (*x509.Certificate, error) {
 	return x509.ParseCertificate(block.Bytes)
 }
 
-// pairedCertificates lists every device paired with Porthole's Sunshine.
+// pairedCertificates lists every device paired with Teleris's Sunshine.
 func pairedCertificates() ([][]byte, error) {
 	data, err := os.ReadFile(inConfig("sunshine_state.json"))
 	if err != nil {
@@ -188,7 +188,7 @@ func approve(pin string) error {
 	}
 	password, err := os.ReadFile(inConfig("web-password"))
 	if err != nil {
-		return errors.New("Porthole isn't set up here yet. Run: porthole setup")
+		return errors.New("Teleris isn't set up here yet. Run: porthole setup")
 	}
 	own, err := readCertificate(inConfig("cert.pem"))
 	if err != nil {
@@ -199,7 +199,7 @@ func approve(pin string) error {
 		InsecureSkipVerify: true,
 		VerifyPeerCertificate: func(raw [][]byte, _ [][]*x509.Certificate) error {
 			if len(raw) == 0 || !bytes.Equal(raw[0], own.Raw) {
-				return errors.New("something else is using Porthole's port")
+				return errors.New("something else is using Teleris's port")
 			}
 			return nil
 		},
@@ -231,7 +231,7 @@ func approve(pin string) error {
 	}
 	if list, ok := waiting["pairings"].([]any); status == 200 && ok {
 		if len(list) == 0 {
-			return errors.New("Nothing is waiting to pair. Start pairing in the Porthole app first.")
+			return errors.New("Nothing is waiting to pair. Start pairing in the Teleris app first.")
 		}
 		if len(list) > 1 {
 			return errors.New("More than one device is asking to pair. Cancel the others and try again.")

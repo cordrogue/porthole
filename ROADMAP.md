@@ -1,6 +1,6 @@
 # Host compatibility
 
-Porthole is an Apple client. These priorities describe the computer being streamed. A Sunshine connection alone does not imply support for spatial windows.
+Teleris is an Apple client. These priorities describe the computer being streamed. A Sunshine connection alone does not imply support for spatial windows.
 
 1. **Omarchy Linux with Hyprland.** Keep this the first system for every feature. Check pop-out, resize, focus, typing, microphone, handoff and monitor restoration on a real computer before release. Keep hardware-specific profiles local and opt-in. Promote a workaround to a general capability check only after reproducing it with synthetic fixtures.
 2. **Broader Linux.** Check standard Sunshine first on GNOME, KDE Plasma and X11 across supported GPU vendors. Exercise pairing, keyboard layouts, display scaling, audio, sleep and reconnection. Split Hyprland-specific operations from the companion protocol. Add compositor integrations incrementally.

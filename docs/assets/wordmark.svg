@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 196 52" fill="#06182b">
+  <title>Teleris</title>
+  <path d="M1 5H44L39 14H26V47H16V14H1Z"/>
+  <path id="e" fill-rule="evenodd" d="M68 33H43C44 41 55 43 60 37L67 41C63 46 58 48 51 48C40 48 33 41 33 30.5S40 13 51 13C62 13 69 21 68 33ZM43 27H58C57 19 45 19 43 27Z"/>
+  <path d="M72 5L82 2V47H72Z"/>
+  <use xlink:href="#e" x="53"/>
+  <path d="M125 14H135V19Q139 12 148 13L146 23C139 22 135 26 135 33V47H125Z"/>
+  <path d="M151 14H161V47H151Z" transform="translate(-2)"/>
+  <circle cx="154" cy="5.5" r="5.4"/>
+  <path d="M193 18L188 24C184 20 174 19 174 23C174 28 194 24 194 37C194 51 172 51 163 43L168 36C174 41 184 42 184 38C184 33 164 37 164 24C164 12 182 9 193 18Z"/>
+</svg>

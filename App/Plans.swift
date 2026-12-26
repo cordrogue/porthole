@@ -83,7 +83,7 @@ struct Plans: View {
                 }
             }
             .disabled(busy)
-            .navigationTitle("Porthole Unlimited")
+            .navigationTitle("Teleris Unlimited")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { await load() }
         }

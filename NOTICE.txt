@@ -1,7 +1,7 @@
-Porthole
-Copyright 2026 Porthole contributors
+Teleris
+Copyright 2026 Teleris contributors
 
-Porthole is distributed under GNU GPL version 3 with the App Store Distribution
+Teleris is distributed under GNU GPL version 3 with the App Store Distribution
 Exception in LICENSE. You may redistribute and modify it under those terms.
 It comes without warranty to the extent permitted by law.
 
@@ -9,10 +9,10 @@ Source and build instructions
 https://github.com/cordrogue/porthole
 For a specific distributed build, see the corresponding build-N tag.
 
-As of 2026-12-25, Porthole incorporates a selection of moonlight-common-c
+As of 2026-12-25, Teleris incorporates a selection of moonlight-common-c
 by the Moonlight contributors, under GPL version 3 with the same exception.
 https://github.com/moonlight-stream/moonlight-common-c/tree/b9260364ceec3cdf41cd617aab11a7a0bdbdbc6c
-Porthole omits PlatformCrypto.c and Pairing.c, supplies Apple platform
+Teleris omits PlatformCrypto.c and Pairing.c, supplies Apple platform
 integration and Swift pairing, and adapts upstream replay handling.
 Kit/Sources/CMoonlight/update-core.sh records the import process.
 

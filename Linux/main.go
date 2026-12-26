@@ -1,4 +1,4 @@
-// Command porthole is the Linux side of the Porthole app for Apple Vision Pro.
+// Command porthole is the Linux side of the Teleris app for Apple Vision Pro.
 // It makes a virtual screen in Hyprland, runs Sunshine to stream it, and moves windows on request.
 package main
 
@@ -16,10 +16,10 @@ import (
 	"syscall"
 )
 
-const usage = `porthole setup         Install and start Porthole for this user
+const usage = `porthole setup         Install and start Teleris for this user
 porthole setup --lan   Also open the firewall to devices that aren't on Tailscale
 porthole pair <PIN>    Approve the device showing this PIN
-porthole status        Check that everything Porthole needs is here
+porthole status        Check that everything Teleris needs is here
 porthole restore       Turn this computer's own screens back on
 porthole serve         Run in the foreground (the background service does this)
 `
@@ -88,7 +88,7 @@ func restore() error {
 }
 
 const unit = `[Unit]
-Description=Porthole for Apple Vision Pro
+Description=Teleris for Apple Vision Pro
 PartOf=graphical-session.target
 After=graphical-session.target
 
@@ -104,7 +104,7 @@ WantedBy=graphical-session.target
 
 func setup(lan bool) error {
 	if _, err := exec.LookPath("sunshine"); err != nil {
-		return errors.New("Porthole streams with Sunshine, which isn't installed. On Omarchy run: omarchy install service sunshine")
+		return errors.New("Teleris streams with Sunshine, which isn't installed. On Omarchy run: omarchy install service sunshine")
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
@@ -127,7 +127,7 @@ func setup(lan bool) error {
 			return err
 		}
 	}
-	fmt.Println("Porthole is running. In the app, add this computer, then run here: porthole pair <PIN>")
+	fmt.Println("Teleris is running. In the app, add this computer, then run here: porthole pair <PIN>")
 	return nil
 }
 
@@ -155,7 +155,7 @@ func installSelf(target string) error {
 
 // openFirewall lets the local network in. Tailscale needs nothing, because it opens its own way through.
 func openFirewall() error {
-	fmt.Println("Opening Porthole's ports to the local network. This needs your password.")
+	fmt.Println("Opening Teleris's ports to the local network. This needs your password.")
 	for _, network := range []string{"10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"} {
 		for protocol, ports := range map[string]string{"tcp": list(tcpPorts), "udp": list(udpPorts)} {
 			if err := run("sudo", "ufw", "allow", "from", network, "to", "any", "port", ports, "proto", protocol, "comment", "porthole"); err != nil {
@@ -196,7 +196,7 @@ func status() error {
 	report(have("sunshine"), "Sunshine is installed", "Sunshine. On Omarchy run: omarchy install service sunshine")
 	report(have("wtype"), "wtype is installed", "wtype, for typing text. Run: sudo pacman -S wtype")
 	report(have("pactl"), "pactl is installed", "pactl, for the microphone. Run: sudo pacman -S libpulse")
-	report(exec.Command("systemctl", "--user", "is-active", "--quiet", "porthole").Run() == nil, "The Porthole service is running", "The Porthole service. Run: porthole setup")
+	report(exec.Command("systemctl", "--user", "is-active", "--quiet", "porthole").Run() == nil, "The Teleris service is running", "The Teleris service. Run: porthole setup")
 	paired, _ := pairedCertificates()
 	fmt.Printf("         Paired devices: %d\n", len(paired))
 	if missing > 0 {

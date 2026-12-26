@@ -72,7 +72,7 @@ final class Voice {
 
     private func permit() async throws {
         guard await AVAudioApplication.requestRecordPermission() else {
-            throw LinkError.failed("Porthole needs the microphone. Allow it in Settings, Privacy & Security, Microphone.")
+            throw LinkError.failed("Teleris needs the microphone. Allow it in Settings, Privacy & Security, Microphone.")
         }
     }
 
