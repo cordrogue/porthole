@@ -2,7 +2,7 @@
 
 Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your editor and resize the real window by resizing its spatial counterpart. The same project builds for iPhone.
 
-[Project site](https://teleris.cordrogue.com/) · [Privacy](https://teleris.cordrogue.com/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/porthole/issues)
+[Project site](https://teleris.cordrogue.com/) · [Privacy](https://teleris.cordrogue.com/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/teleris/issues)
 
 **Pre-release.** The planned App Store edition includes a free sample workspace and repeatable one-hour connections to a real computer. Unlimited sessions cost US $19 per year (auto-renewing) or US $49 once. Apple handles purchases and restoration. Source, the Linux companion and build instructions are available here without charge.
 
@@ -47,7 +47,7 @@ Teleris was previously called Porthole. The Linux command and service remain `po
 
 Install [Sunshine](https://github.com/SunshineStream/Sunshine/releases/latest) and `wtype` on your Hyprland host. On Omarchy, `omarchy install service sunshine` adds Sunshine, and `wtype` is already there.
 
-1. On the Mac, run `make porthole-helper`. Copy the program it names to the Linux computer. Use `make helper ARCH=arm64` for ARM64. Alternatively, with Go 1.25 or later on the Linux computer, run `cd Linux && go run . setup` there and skip step 2.
+1. On the Mac, run `make helper`. Copy the program it names to the Linux computer. Use `make helper ARCH=arm64` for ARM64. Alternatively, with Go 1.25 or later on the Linux computer, run `cd Linux && go run . setup` there and skip step 2.
 2. On the Linux computer, run `./porthole setup`. It installs itself and starts in the background at login.
 3. In the app, choose **Add Computer** and enter its Tailscale name. Run the `porthole pair` command it shows on the Linux computer.
 
@@ -101,7 +101,7 @@ make helper     # cross-compile the Linux companion
 make ui-test    # Apple Vision Pro and iPhone Duo simulators
 ```
 
-Run `make generate` after project.yml changes. Open Porthole.xcodeproj and choose the Porthole scheme for a simulator. Use your own signing settings and unique bundle identifiers for local device builds. Keep local signing edits out of commits. The release upload script is for maintainers only and reads signing configuration outside this repository. Set BUILD to override the build directory.
+Run `make generate` after project.yml changes. Open Teleris.xcodeproj and choose the Teleris scheme for a simulator. Use your own signing settings and unique bundle identifiers for local device builds. Keep local signing edits out of commits. The release upload script is for maintainers only and reads signing configuration outside this repository. Set BUILD to override the build directory.
 
 `Linux/testdata` holds example messages that both the Swift and Go tests check, because the app and the helper must agree on them.
 
@@ -117,10 +117,10 @@ Add `--sound` to see how loud, and at what pitch, the computer's sound arrives.
 
 Debug builds can isolate the sample workspace for UI tests. Launch the app with the arguments `-sample YES`.
 
-To run the whole app against one, set `TEST_RUNNER_PORTHOLE_HOST` to its address for `make porthole-ui-test`, and enter the PIN the test prints. To test reconnecting as well, set `TEST_RUNNER_PORTHOLE_DROP=1` and restart the helper while it streams.
+To run the whole app against one, set `TEST_RUNNER_PORTHOLE_HOST` to its address for `make ui-test`, and enter the PIN the test prints. To test reconnecting as well, set `TEST_RUNNER_PORTHOLE_DROP=1` and restart the helper while it streams.
 
 ## License and release source
 
 Copyright 2026 Teleris contributors. You may modify and redistribute Teleris under [GNU GPL version 3 with the App Store Distribution Exception](LICENSE). No warranty is provided to the extent permitted by law. The exception permits app store distribution with a separate unrestricted GPL source channel. See [notices and dependency revisions](NOTICE.txt). Sunshine and Tailscale are separate installations.
 
-Find the build number in Settings → Source, licenses and privacy. Download the corresponding [source tag](https://github.com/cordrogue/porthole/tags) or check out `build-N` with Git. Historical snapshots [build 2](https://github.com/cordrogue/porthole/tree/build-2) and [build 3](https://github.com/cordrogue/porthole/tree/build-3) omit local signing settings and private metadata. The license and source remain available independently of any purchase.
+Find the build number in Settings → Source, licenses and privacy. Download the corresponding [source tag](https://github.com/cordrogue/teleris/tags) or check out `build-N` with Git. Historical snapshots [build 2](https://github.com/cordrogue/teleris/tree/build-2) and [build 3](https://github.com/cordrogue/teleris/tree/build-3) omit local signing settings and private metadata. The license and source remain available independently of any purchase.

@@ -1,14 +1,14 @@
 import SwiftUI
 
-struct AboutPorthole: View {
+struct AboutTeleris: View {
     private let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
 
     var body: some View {
         List {
             Section("Teleris · Build \(build)") {
-                Link("Privacy policy", destination: URL(string: "https://cordrogue.github.io/porthole/privacy.html")!)
-                Link("Source for build \(build)", destination: URL(string: "https://github.com/cordrogue/porthole/tree/build-\(build)")!)
-                Link("Project and support", destination: URL(string: "https://github.com/cordrogue/porthole")!)
+                Link("Privacy policy", destination: URL(string: "https://teleris.cordrogue.com/privacy.html")!)
+                Link("Source for build \(build)", destination: URL(string: "https://github.com/cordrogue/teleris/tree/build-\(build)")!)
+                Link("Project and support", destination: URL(string: "https://github.com/cordrogue/teleris")!)
             }
             Section {
                 Text("© 2026 Teleris contributors. You may modify and redistribute this software under GPL version 3 with the App Store exception. It comes without warranty to the extent permitted by law.")
@@ -37,7 +37,7 @@ private struct LicenseText: View {
                let text = try? String(contentsOf: url, encoding: .utf8) {
                 contents = text
             } else {
-                contents = "See https://github.com/cordrogue/porthole for the full license and notices."
+                contents = "See https://github.com/cordrogue/teleris for the full license and notices."
             }
         }
     }

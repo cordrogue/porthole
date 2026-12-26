@@ -1,6 +1,6 @@
 import XCTest
 
-/// Runs the real app in the simulator. `make porthole-ui-test` starts it; see README for the live test.
+/// Runs the real app in the simulator. `make ui-test` starts it; see README for the live test.
 @MainActor
 final class AppTests: XCTestCase {
     private let app = XCUIApplication()

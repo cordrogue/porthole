@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4DC58861F0DF97BF0FF39CAB"
-               BuildableName = "Porthole.app"
-               BlueprintName = "Porthole"
-               ReferencedContainer = "container:Porthole.xcodeproj">
+               BlueprintIdentifier = "CC55DA188048E512555DC483"
+               BuildableName = "Teleris.app"
+               BlueprintName = "Teleris"
+               ReferencedContainer = "container:Teleris.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,10 +30,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4F8F3F737DA7945C2C63B305"
-               BuildableName = "PortholeUITests.xctest"
-               BlueprintName = "PortholeUITests"
-               ReferencedContainer = "container:Porthole.xcodeproj">
+               BlueprintIdentifier = "5169089D6BD14DBDAD2E41AA"
+               BuildableName = "TelerisUITests.xctest"
+               BlueprintName = "TelerisUITests"
+               ReferencedContainer = "container:Teleris.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,10 +47,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4DC58861F0DF97BF0FF39CAB"
-            BuildableName = "Porthole.app"
-            BlueprintName = "Porthole"
-            ReferencedContainer = "container:Porthole.xcodeproj">
+            BlueprintIdentifier = "CC55DA188048E512555DC483"
+            BuildableName = "Teleris.app"
+            BlueprintName = "Teleris"
+            ReferencedContainer = "container:Teleris.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -59,10 +59,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "4F8F3F737DA7945C2C63B305"
-               BuildableName = "PortholeUITests.xctest"
-               BlueprintName = "PortholeUITests"
-               ReferencedContainer = "container:Porthole.xcodeproj">
+               BlueprintIdentifier = "5169089D6BD14DBDAD2E41AA"
+               BuildableName = "TelerisUITests.xctest"
+               BlueprintName = "TelerisUITests"
+               ReferencedContainer = "container:Teleris.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -83,10 +83,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4DC58861F0DF97BF0FF39CAB"
-            BuildableName = "Porthole.app"
-            BlueprintName = "Porthole"
-            ReferencedContainer = "container:Porthole.xcodeproj">
+            BlueprintIdentifier = "CC55DA188048E512555DC483"
+            BuildableName = "Teleris.app"
+            BlueprintName = "Teleris"
+            ReferencedContainer = "container:Teleris.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -100,10 +100,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "4DC58861F0DF97BF0FF39CAB"
-            BuildableName = "Porthole.app"
-            BlueprintName = "Porthole"
-            ReferencedContainer = "container:Porthole.xcodeproj">
+            BlueprintIdentifier = "CC55DA188048E512555DC483"
+            BuildableName = "Teleris.app"
+            BlueprintName = "Teleris"
+            ReferencedContainer = "container:Teleris.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -78,7 +78,7 @@ struct Plans: View {
                         }
                     }
                     Link("Manage subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
-                    Link("Privacy policy", destination: URL(string: "https://cordrogue.github.io/porthole/privacy.html")!)
+                    Link("Privacy policy", destination: URL(string: "https://teleris.cordrogue.com/privacy.html")!)
                     Link("Terms of use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                 }
             }

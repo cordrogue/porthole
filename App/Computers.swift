@@ -156,7 +156,7 @@ private struct Settings: View {
         NavigationStack {
             Form {
                 Section {
-                    NavigationLink("Source, licenses and privacy") { AboutPorthole() }
+                    NavigationLink("Source, licenses and privacy") { AboutTeleris() }
                 }
                 Section("Screen") {
                     Picker("Size", selection: $session.preferences.size) {

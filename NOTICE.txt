@@ -6,7 +6,7 @@ Exception in LICENSE. You may redistribute and modify it under those terms.
 It comes without warranty to the extent permitted by law.
 
 Source and build instructions
-https://github.com/cordrogue/porthole
+https://github.com/cordrogue/teleris
 For a specific distributed build, see the corresponding build-N tag.
 
 As of 2026-12-25, Teleris incorporates a selection of moonlight-common-c

@@ -2,7 +2,7 @@ import PortholeKit
 import SwiftUI
 
 @main
-struct PortholeApp: App {
+struct TelerisApp: App {
     @State private var session = Session()
     @Environment(\.scenePhase) private var scenePhase
 

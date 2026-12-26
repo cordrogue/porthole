@@ -1,4 +1,4 @@
-name: Porthole
+name: Teleris
 options:
   deploymentTarget:
     visionOS: "26.0"
@@ -18,7 +18,7 @@ settings:
     INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
 targets:
   # One app for both devices, so a change reaches both or neither.
-  Porthole:
+  Teleris:
     type: application
     platform: auto
     supportedDestinations: [visionOS, iOS]
@@ -46,22 +46,22 @@ targets:
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]": YES
         "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphone*]": YES
         "INFOPLIST_KEY_UISupportedInterfaceOrientations[sdk=iphone*]": UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
-  PortholeUITests:
+  TelerisUITests:
     type: bundle.ui-testing
     platform: auto
     supportedDestinations: [visionOS, iOS]
     sources: [AppTests]
     dependencies:
-      - target: Porthole
+      - target: Teleris
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cordrogue.porthole.uitests
         TARGETED_DEVICE_FAMILY: "1,7"
 schemes:
-  Porthole:
+  Teleris:
     build:
       targets:
-        Porthole: all
-        PortholeUITests: [test]
+        Teleris: all
+        TelerisUITests: [test]
     test:
-      targets: [PortholeUITests]
+      targets: [TelerisUITests]
