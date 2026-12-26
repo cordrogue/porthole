@@ -2,7 +2,7 @@
 
 Bring a Linux desktop into Apple Vision Pro. Pop a terminal out beside your editor and resize the real window by resizing its spatial counterpart. The same project builds for iPhone.
 
-[Project site](https://porthole.cordrogue.com/) · [Privacy](https://porthole.cordrogue.com/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/porthole/issues)
+[Project site](https://teleris.cordrogue.com/) · [Privacy](https://teleris.cordrogue.com/privacy.html) · [Roadmap and A/B testing](ROADMAP.md) · [Support](https://github.com/cordrogue/porthole/issues)
 
 **Pre-release.** The planned App Store edition includes a free sample workspace and repeatable one-hour connections to a real computer. Unlimited sessions cost US $19 per year (auto-renewing) or US $49 once. Apple handles purchases and restoration. Source, the Linux companion and build instructions are available here without charge.
 
