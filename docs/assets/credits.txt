@@ -11,7 +11,8 @@ night.webp by Benjamin Voros
 https://unsplash.com/photos/phIFdC6lA4E
 
 Typography
-Manrope from Google Fonts, licensed under the SIL Open Font License 1.1.
+The site and the Teleris wordmark use Manrope from Google Fonts.
+Manrope is licensed under the SIL Open Font License 1.1.
 https://fonts.google.com/specimen/Manrope
 See manrope-license.txt for the full license.
 

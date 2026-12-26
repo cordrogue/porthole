@@ -1,74 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <radialGradient id="sky" cx="42%" cy="22%" r="80%">
-      <stop stop-color="#184672"/><stop offset=".55" stop-color="#091a39"/><stop offset="1" stop-color="#03091b"/>
+    <radialGradient id="base" cx=".36" cy=".12" r=".95">
+      <stop stop-color="#14385d"/><stop offset=".65" stop-color="#081e37"/><stop offset="1" stop-color="#041426"/>
     </radialGradient>
-    <radialGradient id="halo">
-      <stop offset=".39" stop-color="#0456b6"/><stop offset=".78" stop-color="#0660c3" stop-opacity=".68"/><stop offset="1" stop-color="#073e9d" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="edge" x2=".3" y2="1">
-      <stop stop-color="#a3faff"/><stop offset=".45" stop-color="#2587ff"/><stop offset="1" stop-color="#7167ff"/>
+    <linearGradient id="pane" x1=".2" y1="0" x2=".55" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".55" stop-color="#eefbff"/><stop offset="1" stop-color="#9dddff"/>
     </linearGradient>
-    <radialGradient id="pupil" cx=".45" cy=".2" r=".8">
-      <stop stop-color="#183e74"/><stop offset=".5" stop-color="#030a20"/><stop offset=".85" stop-color="#02091d"/><stop offset="1" stop-color="#113677"/>
-    </radialGradient>
-    <linearGradient id="glint" x2=".35" y2="1">
-      <stop stop-color="#ffffff" stop-opacity=".95"/><stop offset=".75" stop-color="#69deff" stop-opacity=".16"/><stop offset="1" stop-color="#4aa8ff" stop-opacity="0"/>
+    <linearGradient id="rim" x1=".26" y1="0" x2=".74" y2="1">
+      <stop stop-color="#eaffff" stop-opacity=".84"/><stop offset=".5" stop-color="#ddfcff" stop-opacity=".08"/><stop offset="1" stop-color="#072d87" stop-opacity=".24"/>
     </linearGradient>
-    <path id="blade" d="M5-190 A190 190 0 0 1 109-156 Q117-150 109-146 C73-139 33-118 2-88 Q-25-85-46-71 Q-53-67-52-75 C-46-118-29-161-5-185 Q-1-190 5-190Z"/>
-    <path id="flare" d="M7-187 Q-1-187-6-180 Q-34-147-46-94 Q-25-158 7-187Z" fill="#fff" opacity=".57"/>
-    <linearGradient id="b0" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#befffa"/><stop offset=".43" stop-color="#27eaff"/><stop offset="1" stop-color="#0786ea"/>
+    <linearGradient id="s0" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#d3fcff"/><stop offset=".55" stop-color="#59e4ff"/><stop offset="1" stop-color="#16b7ff"/>
     </linearGradient>
-    <linearGradient id="b1" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#91fefa"/><stop offset=".43" stop-color="#14d8ff"/><stop offset="1" stop-color="#156dea"/>
+    <linearGradient id="s1" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#50e5ff"/><stop offset=".55" stop-color="#119fff"/><stop offset="1" stop-color="#186ffd"/>
     </linearGradient>
-    <linearGradient id="b2" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#75eaff"/><stop offset=".43" stop-color="#149bff"/><stop offset="1" stop-color="#3442de"/>
+    <linearGradient id="s2" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#18adff"/><stop offset=".55" stop-color="#2175f5"/><stop offset="1" stop-color="#2b4aed"/>
     </linearGradient>
-    <linearGradient id="b3" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#65baff"/><stop offset=".43" stop-color="#286dff"/><stop offset="1" stop-color="#4330d8"/>
+    <linearGradient id="s3" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#8cb7ff"/><stop offset=".55" stop-color="#596fff"/><stop offset="1" stop-color="#3848eb"/>
     </linearGradient>
-    <linearGradient id="b4" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#988cff"/><stop offset=".43" stop-color="#624dff"/><stop offset="1" stop-color="#1b35c6"/>
+    <linearGradient id="s4" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#62d5ff"/><stop offset=".55" stop-color="#2189ff"/><stop offset="1" stop-color="#175beb"/>
     </linearGradient>
-    <linearGradient id="b5" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#869fff"/><stop offset=".43" stop-color="#485bff"/><stop offset="1" stop-color="#0655df"/>
-    </linearGradient>
-    <linearGradient id="b6" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#59deff"/><stop offset=".43" stop-color="#1587ff"/><stop offset="1" stop-color="#1c50ed"/>
-    </linearGradient>
-    <linearGradient id="b7" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#61faff"/><stop offset=".43" stop-color="#00c4fd"/><stop offset="1" stop-color="#1753c7"/>
-    </linearGradient>
-    <linearGradient id="b8" x1=".1" y1=".24" x2=".69" y2=".93">
-      <stop stop-color="#b2fff9"/><stop offset=".43" stop-color="#05eced"/><stop offset="1" stop-color="#0a87ea"/>
+    <linearGradient id="s5" x1=".02" y1=".18" x2=".95" y2=".76">
+      <stop stop-color="#b5ffff"/><stop offset=".55" stop-color="#2eedff"/><stop offset="1" stop-color="#0095ef"/>
     </linearGradient>
   </defs>
-  <g id="back">
-    <circle cx="256" cy="256" r="256" fill="url(#sky)"/>
-    <circle cx="256" cy="256" r="250" fill="url(#halo)"/>
-    <circle cx="256" cy="256" r="196" fill="#031336"/>
+  <circle cx="512" cy="512" r="512" fill="url(#base)"/>
+  <g transform="translate(512 512) scale(1.14)">
+    <path transform="rotate(0)" fill="url(#s0)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
+    <path transform="rotate(60)" fill="url(#s1)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
+    <path transform="rotate(120)" fill="url(#s2)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
+    <path transform="rotate(180)" fill="url(#s3)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
+    <path transform="rotate(240)" fill="url(#s4)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
+    <path transform="rotate(300)" fill="url(#s5)" stroke="url(#rim)" stroke-width="0" d="M-88-374 Q-88-385-74-389 A397 397 0 0 1 261-299 Q271-290 260-284 L127-207 Q107-195 81-195 H-46 Q-88-195-88-237Z"/>
   </g>
-  <g id="iris" transform="translate(256 256)">
-    <g transform="rotate(0)"><use xlink:href="#blade" fill="url(#b0)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(40)"><use xlink:href="#blade" fill="url(#b1)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(80)"><use xlink:href="#blade" fill="url(#b2)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(120)"><use xlink:href="#blade" fill="url(#b3)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(160)"><use xlink:href="#blade" fill="url(#b4)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(200)"><use xlink:href="#blade" fill="url(#b5)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(240)"><use xlink:href="#blade" fill="url(#b6)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(280)"><use xlink:href="#blade" fill="url(#b7)"/><use xlink:href="#flare"/></g>
-    <g transform="rotate(320)"><use xlink:href="#blade" fill="url(#b8)"/><use xlink:href="#flare"/></g>
-  </g>
-  <g id="lens" transform="translate(256 256)">
-    <g fill="none" stroke="#b6ffff" stroke-width="3.5" stroke-linecap="round" opacity=".84">
-      <circle r="98" stroke-dasharray="56 98" transform="rotate(6)"/>
-      <circle r="107" stroke-dasharray="4 164.08" stroke-width="6" transform="rotate(39)"/>
-    </g>
-    <circle r="76" fill="url(#pupil)" stroke="url(#edge)" stroke-width="5"/>
-    <path d="M-52-29 A60 60 0 0 1 31-52 Q40-44 27-38 L-44-11 Q-61-7-52-29Z" fill="url(#glint)"/>
-    <circle cx="-34" cy="-35" r="10" fill="#edffff"/>
-    <path d="M12 60 Q49 55 59 17" fill="none" stroke="#25baff" stroke-width="5" stroke-linecap="round"/>
-  </g>
+  <rect x="362" y="418" width="300" height="188" rx="43" fill="url(#pane)"/>
 </svg>
